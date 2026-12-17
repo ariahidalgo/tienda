@@ -790,6 +790,7 @@
     const WHATSAPP_NUMBER = "59176705085";
     const STORAGE_KEY_PRODUCTS = "miel_malva_productos_v1";
     const STORAGE_KEY_CSV_URL = "miel_malva_csv_url_v1";
+    const DEFAULT_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT37XZ50tp_ReD9JdWVni6Rrr7bWy-bpnbe_cGAQDDFMZSYKdhFGxxQUMcWFPq01KUZl7Hw2Zrb2Bt3/pub?output=csv";
     const ADMIN_PIN = "1234";
 
     // Productos iniciales de ejemplo alineados a Ganga (<=10 Bs), Normalitos (10-40 Bs), Premium (40+ Bs) y Accesorios
@@ -896,11 +897,9 @@
     function loadInitialProducts() {
       try {
         const savedCsvUrl = localStorage.getItem(STORAGE_KEY_CSV_URL);
-        if (savedCsvUrl) {
-          state.csvUrl = savedCsvUrl;
-          const inputEl = document.getElementById("csvUrlInput");
-          if (inputEl) inputEl.value = savedCsvUrl;
-        }
+        state.csvUrl = savedCsvUrl || DEFAULT_CSV_URL;
+        const inputEl = document.getElementById("csvUrlInput");
+        if (inputEl) inputEl.value = state.csvUrl;
 
         const raw = localStorage.getItem(STORAGE_KEY_PRODUCTS);
         if (raw) {
@@ -958,6 +957,26 @@
       }
 
       return candidate;
+    }
+
+    /**
+     * Convierte enlaces de visualización de archivo en GitHub (blob) a enlace directo raw.
+     */
+    function normalizeImageUrl(rawUrl) {
+      const trimmed = String(rawUrl || "").trim();
+      if (!trimmed) return "";
+
+      if (/^https?:\/\/github\.com\/[^/]+\/[^/]+\/blob\/.+\?raw=true$/i.test(trimmed)) {
+        return trimmed;
+      }
+
+      const ghBlobMatch = trimmed.match(/^https?:\/\/github\.com\/([^/]+)\/([^/]+)\/blob\/(.+)$/i);
+      if (ghBlobMatch) {
+        const [, owner, repo, pathAndRef] = ghBlobMatch;
+        return `https://raw.githubusercontent.com/${owner}/${repo}/${pathAndRef}`;
+      }
+
+      return trimmed;
     }
 
     /**
@@ -1255,7 +1274,7 @@
             categoria: obj.categoria || "Normalitos",
             modalidad: obj.modalidad || "Paquetería",
             estado: obj.estado || "Disponible",
-            imagen: obj.imagen || obj.imagen_url || "",
+            imagen: normalizeImageUrl(obj.imagen || obj.imagen_url || ""),
             descripcion: obj.descripcion || ""
           });
         }
@@ -1301,7 +1320,11 @@
         statusBox.textContent = `Se cargaron ${loaded.length} artículos desde la hoja CSV.`;
         showToast("Catálogo sincronizado desde hoja CSV.");
       } catch (err) {
-        statusBox.textContent = `Aviso: ${err.message} Asegúrate de que el enlace CSV sea público o permita lectura.`;
+        console.warn("No se pudo leer el CSV remoto, usando catálogo local:", err);
+        statusBox.classList.add("hidden");
+        renderProducts();
+        renderAdminList();
+        showToast("Mostrando catálogo guardado en el navegador.");
       }
     }
 
@@ -1534,16 +1557,16 @@
       });
 
       document.getElementById("clearCsvBtn").addEventListener("click", () => {
-        state.csvUrl = "";
-        localStorage.removeItem(STORAGE_KEY_CSV_URL);
-        document.getElementById("csvUrlInput").value = "";
+        state.csvUrl = DEFAULT_CSV_URL;
+        localStorage.setItem(STORAGE_KEY_CSV_URL, DEFAULT_CSV_URL);
+        document.getElementById("csvUrlInput").value = DEFAULT_CSV_URL;
         state.products = [...DEFAULT_PRODUCTS];
         saveProductsToStorage();
         renderProducts();
         renderAdminList();
         const statusBox = document.getElementById("sheetStatusMsg");
         statusBox.classList.remove("hidden");
-        statusBox.textContent = "Se restauraron los productos locales de ejemplo.";
+        statusBox.textContent = "Se restauraron los productos locales de ejemplo y se mantuvo tu enlace CSV de Google Sheets.";
         showToast("Modo local restaurado.");
       });
 
@@ -1570,7 +1593,7 @@
         const categoria = document.getElementById("prodCategory").value;
         const modalidad = document.getElementById("prodModality").value;
         const estado = document.getElementById("prodStatus").value;
-        const imagen = document.getElementById("prodImage").value.trim() ||
+        const imagen = normalizeImageUrl(document.getElementById("prodImage").value.trim()) ||
           "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=800&q=80";
         const descripcion = document.getElementById("prodDesc").value.trim();
 
