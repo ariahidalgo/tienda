@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Arya Store — Moda, Accesorios y Belleza</title>
 
-  <!-- Tipografías editoriales y modernas -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -13,7 +12,6 @@
     rel="stylesheet"
   />
 
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -38,7 +36,6 @@
   </script>
 
   <style>
-    /* Estilos base y animaciones editoriales suaves */
     body {
       background-color: #fbf0f2;
       color: #2e1c25;
@@ -50,59 +47,25 @@
       font-family: "Cormorant Garamond", Georgia, serif;
     }
 
-    /* Marco tipo arco de la imagen de referencia */
-    .arch-frame {
-      border-top-left-radius: 9999px;
-      border-top-right-radius: 9999px;
-      border-bottom-left-radius: 20px;
-      border-bottom-right-radius: 20px;
-      overflow: hidden;
-    }
-
-    /* Marco circular limpio para el logo Arya Store */
     .arya-logo-circle {
       border-radius: 9999px;
       overflow: hidden;
       background-color: #FFFDFB;
     }
 
-    /* Animación al hacer scroll (IntersectionObserver activa .is-visible) */
-    .reveal-on-scroll {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .reveal-on-scroll.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Ampliación suave en cards tipo galería / Pinterest */
     .product-card {
-      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-                  box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
 
     .product-card:hover {
-      transform: translateY(-6px) scale(1.015);
-      box-shadow: 0 20px 38px -12px rgba(71, 37, 54, 0.18);
+      transform: translateY(-4px);
+      box-shadow: 0 18px 34px -14px rgba(71, 37, 54, 0.18);
     }
 
-    .product-card img {
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .product-card:hover img {
-      transform: scale(1.07);
-    }
-
-    /* Menú lateral deslizable estilo Pinterest */
     .drawer-backdrop {
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.3s ease;
+      transition: opacity 0.25s ease;
     }
     .drawer-backdrop.open {
       opacity: 1;
@@ -111,13 +74,12 @@
 
     .drawer-panel {
       transform: translateX(-100%);
-      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .drawer-panel.open {
       transform: translateX(0);
     }
 
-    /* Separador ondulado SVG responsivo */
     .wave-divider {
       display: block;
       width: 100%;
@@ -132,7 +94,7 @@
 </head>
 <body class="bg-blush text-ink selection:bg-mauve selection:text-white">
 
-  <!-- Barra superior anunciadora malva/ciruela -->
+  <!-- Barra superior -->
   <div class="bg-mauve text-white text-center py-2 px-4 text-xs sm:text-sm tracking-wide">
     <span>Envíos por paquetería y artículos a pedido · Consultas directas al </span>
     <a href="https://wa.me/59176705085?text=Hola%2C%20me%20interesa%20conocer%20su%20cat%C3%A1logo%20actual."
@@ -142,11 +104,9 @@
     </a>
   </div>
 
-  <!-- Encabezado principal pegajoso -->
+  <!-- Encabezado -->
   <header class="sticky top-0 z-30 bg-blush/95 backdrop-blur-md border-b border-blushDeep">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
-
-      <!-- Botón abrir menú lateral tipo Pinterest + marca con logo redondo -->
       <div class="flex items-center gap-3">
         <button id="openDrawerBtn" type="button" aria-label="Abrir menú lateral"
                 class="p-2.5 rounded-full bg-white text-plum border border-blushDeep hover:bg-mauve hover:text-white transition shadow-sm">
@@ -155,325 +115,135 @@
           </svg>
         </button>
 
-        <!-- Logo circular Arya Store (5 clics secretos abren el acceso Admin discreto) -->
-        <button id="secretLogoTrigger" type="button" title="Arya Store"
-                class="arya-logo-circle w-11 h-11 sm:w-12 sm:h-12 border-2 border-mauve/40 shadow-sm shrink-0 focus:outline-none">
+        <div class="arya-logo-circle w-11 h-11 sm:w-12 sm:h-12 border-2 border-mauve/40 shadow-sm shrink-0">
           <svg viewBox="0 0 120 120" class="w-full h-full" role="img" aria-label="Logo circular Arya Store">
             <circle cx="60" cy="60" r="60" fill="#FFFDFB" />
-            <!-- Coronita dorada suave -->
             <path d="M47 28 L44 18 L53 23 L60 15 L67 23 L76 18 L73 28 Z" fill="#F8E7B8" stroke="#C59B5F" stroke-width="1.6" stroke-linejoin="round" />
-            <circle cx="44" cy="17" r="1.8" fill="#C59B5F" />
-            <circle cx="60" cy="14" r="2" fill="#C59B5F" />
-            <circle cx="76" cy="17" r="1.8" fill="#C59B5F" />
-            <!-- Letra A en rosa durazno con blusa colgando -->
-            <path d="M36 68 Q45 43 53 31 Q58 46 61 68" fill="none" stroke="#F2A39B" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M26 63 Q31 69 38 64" fill="none" stroke="#F7C5A8" stroke-width="3.2" stroke-linecap="round" />
-            <path d="M46 42 V46 M43 48 Q47 46 51 48 L52 57 H42 Z" fill="#FFF9EB" stroke="#7A869A" stroke-width="1.2" stroke-linejoin="round" />
-            <!-- Texto Arya en cursiva suave -->
-            <text x="61" y="66" text-anchor="middle" fill="#F2A39B" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-weight="700" font-size="25">
-              Arya
-            </text>
-            <!-- Texto Store en gris azulado y durazno -->
-            <text x="60" y="92" text-anchor="middle" fill="#7D8B9E" font-family="'Cormorant Garamond', Georgia, serif" font-weight="700" font-size="23" letter-spacing="0.5">
-              St<tspan fill="#F4A88E">o</tspan>re
-            </text>
+            <text x="61" y="66" text-anchor="middle" fill="#F2A39B" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-weight="700" font-size="25">Arya</text>
+            <text x="60" y="92" text-anchor="middle" fill="#7D8B9E" font-family="'Cormorant Garamond', Georgia, serif" font-weight="700" font-size="23" letter-spacing="0.5">St<tspan fill="#F4A88E">o</tspan>re</text>
           </svg>
-        </button>
+        </div>
 
         <a href="#inicio" class="flex flex-col leading-none">
-          <span class="font-editorial text-2xl sm:text-3xl font-bold tracking-tight text-plum">
-            Arya Store
-          </span>
-          <span class="text-[10px] sm:text-xs uppercase tracking-[0.2em] text-mauve">
-            Ganga · Normalitos · Premium · Accesorios
+          <span class="font-editorial text-2xl sm:text-3xl font-bold tracking-tight text-plum">Arya Store</span>
+          <span class="text-[10px] sm:text-xs uppercase tracking-[0.18em] text-mauve">
+            Ganga · Joyitas · Categorías · Sheets
           </span>
         </a>
       </div>
 
-      <!-- Enlaces rápidos en escritorio (sin Admin visible para clientes) -->
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-plum">
-        <a href="#destacados" class="hover:text-mauve transition">Secciones</a>
+      <nav class="hidden lg:flex items-center gap-5 text-sm font-medium text-plum">
+        <a href="#destacados" class="hover:text-mauve transition">Categorías</a>
         <a href="#catalogo" class="hover:text-mauve transition">Catálogo</a>
-        <a href="#modalidades" class="hover:text-mauve transition">Paquetería y Pedidos</a>
+        <a href="#catalogos-web" class="hover:text-mauve transition">Catálogos Web</a>
+        <a href="#modalidades" class="hover:text-mauve transition">Paquetería</a>
       </nav>
 
-      <!-- Acceso directo a WhatsApp para clientes -->
-      <div class="flex items-center gap-2">
-        <a href="https://wa.me/59176705085?text=Hola%2C%20me%20interesa%20ver%20los%20art%C3%ADculos%20de%20Arya%20Store."
-           target="_blank" rel="noopener noreferrer"
-           class="px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium bg-mauve text-white hover:bg-mauveDark transition shadow-sm">
-          WhatsApp
-        </a>
-      </div>
+      <a href="https://wa.me/59176705085?text=Hola%2C%20quiero%20consultar%20sobre%20Arya%20Store."
+         target="_blank" rel="noopener noreferrer"
+         class="px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium bg-mauve text-white hover:bg-mauveDark transition shadow-sm">
+        WhatsApp
+      </a>
     </div>
   </header>
 
-  <!-- Menú deslizable lateral estilo Pinterest -->
-  <div id="drawerBackdrop" class="drawer-backdrop fixed inset-0 z-40 bg-plum/45 backdrop-blur-xs"></div>
-  <aside id="pinterestDrawer" aria-label="Menú deslizable tipo Pinterest"
-         class="drawer-panel fixed top-0 left-0 z-50 h-full w-[88vw] max-w-md bg-blush border-r border-blushDeep shadow-2xl overflow-y-auto">
-    <div class="p-5 sm:p-6 space-y-6">
-
-      <!-- Cabecera del menú con logo redondo -->
+  <!-- Menú lateral -->
+  <div id="drawerBackdrop" class="drawer-backdrop fixed inset-0 z-40 bg-plum/45"></div>
+  <aside id="pinterestDrawer" aria-label="Menú de categorías"
+         class="drawer-panel fixed top-0 left-0 z-50 h-full w-[86vw] max-w-sm bg-blush border-r border-blushDeep shadow-2xl overflow-y-auto">
+    <div class="p-6 space-y-6">
       <div class="flex items-center justify-between border-b border-blushDeep pb-4">
-        <div class="flex items-center gap-3">
-          <div class="arya-logo-circle w-12 h-12 border-2 border-mauve/40 shadow-xs shrink-0">
-            <svg viewBox="0 0 120 120" class="w-full h-full" role="img" aria-label="Logo Arya Store">
-              <circle cx="60" cy="60" r="60" fill="#FFFDFB" />
-              <path d="M47 28 L44 18 L53 23 L60 15 L67 23 L76 18 L73 28 Z" fill="#F8E7B8" stroke="#C59B5F" stroke-width="1.6" stroke-linejoin="round" />
-              <text x="60" y="66" text-anchor="middle" fill="#F2A39B" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-weight="700" font-size="25">Arya</text>
-              <text x="60" y="92" text-anchor="middle" fill="#7D8B9E" font-family="'Cormorant Garamond', Georgia, serif" font-weight="700" font-size="23">St<tspan fill="#F4A88E">o</tspan>re</text>
-            </svg>
-          </div>
-          <div>
-            <p class="text-[11px] uppercase tracking-[0.2em] text-mauve font-semibold">Tablero Visual</p>
-            <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-plum">Arya Store</h2>
-          </div>
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.2em] text-mauve font-semibold">Navegación</p>
+          <h2 class="font-editorial text-2xl font-bold text-plum">Categorías Arya Store</h2>
         </div>
         <button id="closeDrawerBtn" type="button" aria-label="Cerrar menú lateral"
-                class="p-2.5 rounded-full bg-white text-plum border border-blushDeep hover:bg-mauve hover:text-white transition">
+                class="p-2 rounded-full bg-white text-plum border border-blushDeep hover:bg-mauve hover:text-white transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
 
-      <!-- Accesos rápidos por sección de precio/tipo y modalidad -->
-      <div>
-        <p class="text-xs font-semibold uppercase tracking-wider text-plum/75 mb-3">Secciones de Arya Store</p>
-        <div class="flex flex-wrap gap-2">
-          <button type="button" data-drawer-filter="Todo"
-                  class="drawer-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-mauve text-white transition">
-            Todo
-          </button>
-          <button type="button" data-drawer-filter="Ganga"
-                  class="drawer-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-plum border border-blushDeep hover:border-mauve transition">
-            Ganga (≤ 10 Bs)
-          </button>
-          <button type="button" data-drawer-filter="Normalitos"
-                  class="drawer-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-plum border border-blushDeep hover:border-mauve transition">
-            Normalitos (10–40 Bs)
-          </button>
-          <button type="button" data-drawer-filter="Premium"
-                  class="drawer-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-plum border border-blushDeep hover:border-mauve transition">
-            Premium (40+ Bs)
-          </button>
-          <button type="button" data-drawer-filter="Accesorios"
-                  class="drawer-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-plum border border-blushDeep hover:border-mauve transition">
-            Accesorios
-          </button>
-          <button type="button" data-drawer-filter="A pedido"
-                  class="drawer-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-plum border border-blushDeep hover:border-mauve transition">
-            A pedido
-          </button>
-          <button type="button" data-drawer-filter="Paquetería"
-                  class="drawer-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-plum border border-blushDeep hover:border-mauve transition">
-            Paquetería
-          </button>
-        </div>
-      </div>
+      <div id="drawerFilters" class="flex flex-col gap-2"></div>
 
-      <!-- Moodboard tipo Pinterest de 2 columnas con alturas variadas -->
-      <div>
-        <p class="text-xs font-semibold uppercase tracking-wider text-plum/75 mb-3">Moodboard Pinterest</p>
-        <div class="grid grid-cols-2 gap-3">
-          <button type="button" data-drawer-filter="Ganga"
-                  class="group relative rounded-2xl overflow-hidden bg-white shadow-sm text-left h-44">
-            <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&q=80"
-                 onerror="this.src='https://placehold.co/400x520/9C5B79/FFFFFF?text=Ganga'"
-                 alt="Sección Ganga hasta 10 Bs" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-plum/85 via-plum/35 to-transparent p-2.5">
-              <span class="text-white text-xs font-semibold block">Ganga</span>
-              <span class="text-blushDeep text-[10px]">Máximo 10 Bs</span>
-            </div>
-          </button>
-
-          <button type="button" data-drawer-filter="Premium"
-                  class="group relative rounded-2xl overflow-hidden bg-white shadow-sm text-left h-56">
-            <img src="https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=600&q=80"
-                 onerror="this.src='https://placehold.co/400x640/7C435E/FFFFFF?text=Premium'"
-                 alt="Sección Premium desde 40 Bs" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-plum/85 via-plum/35 to-transparent p-2.5">
-              <span class="text-white text-xs font-semibold block">Premium</span>
-              <span class="text-blushDeep text-[10px]">Desde 40 Bs en adelante</span>
-            </div>
-          </button>
-
-          <button type="button" data-drawer-filter="Normalitos"
-                  class="group relative rounded-2xl overflow-hidden bg-white shadow-sm text-left h-52 -mt-6">
-            <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=600&q=80"
-                 onerror="this.src='https://placehold.co/400x600/9C5B79/FFFFFF?text=Normalitos'"
-                 alt="Sección Normalitos de 10 a 40 Bs" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-plum/85 via-plum/35 to-transparent p-2.5">
-              <span class="text-white text-xs font-semibold block">Normalitos</span>
-              <span class="text-blushDeep text-[10px]">De 10 Bs hasta 40 Bs</span>
-            </div>
-          </button>
-
-          <button type="button" data-drawer-filter="Accesorios"
-                  class="group relative rounded-2xl overflow-hidden bg-white shadow-sm text-left h-44 mt-2">
-            <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=600&q=80"
-                 onerror="this.src='https://placehold.co/400x520/472536/FFFFFF?text=Accesorios'"
-                 alt="Sección Accesorios" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-plum/85 via-plum/35 to-transparent p-2.5">
-              <span class="text-white text-xs font-semibold block">Accesorios</span>
-              <span class="text-blushDeep text-[10px]">Detalles y belleza</span>
-            </div>
-          </button>
-        </div>
-      </div>
-
-      <!-- Enlace directo a WhatsApp en el menú -->
-      <div class="bg-white rounded-2xl p-4 border border-blushDeep shadow-xs">
-        <p class="text-xs text-plum/80 mb-2">¿Buscas algo puntual o quieres confirmar disponibilidad?</p>
-        <a href="https://wa.me/59176705085?text=Hola%2C%20me%20interesa%20consultar%20sobre%20sus%20art%C3%ADculos."
-           target="_blank" rel="noopener noreferrer"
-           class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-mauve text-white text-sm font-medium hover:bg-mauveDark transition">
-          Escribir a WhatsApp (76705085)
+      <div class="pt-4 border-t border-blushDeep space-y-2 text-sm">
+        <a href="#catalogos-web" class="block px-4 py-2.5 rounded-xl bg-white text-plum border border-blushDeep hover:border-mauve">
+          Catálogos Web — Cotiza
+        </a>
+        <a href="#modalidades" class="block px-4 py-2.5 rounded-xl bg-white text-plum border border-blushDeep hover:border-mauve">
+          Paquetería y Pedidos
         </a>
       </div>
-
     </div>
   </aside>
 
-  <!-- Hero principal con marco en arco y estética editorial -->
-  <section id="inicio" class="relative pt-6 sm:pt-10 pb-4 bg-gradient-to-b from-blushDeep/70 via-blush to-blush">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-
-        <!-- Texto editorial -->
-        <div class="lg:col-span-6 space-y-5 text-center lg:text-left reveal-on-scroll">
-          <span class="inline-block px-4 py-1.5 rounded-full bg-white text-mauve text-xs font-semibold tracking-widest uppercase border border-blushDeep">
-            Bienvenida a Arya Store
-          </span>
-          <h1 class="font-editorial text-4xl sm:text-6xl lg:text-7xl font-bold leading-[1.03] text-plum">
-            Ganga, normalitos, <span class="italic text-mauve font-semibold">premium</span> y accesorios en un solo lugar.
-          </h1>
-          <p class="text-sm sm:text-base text-plum/80 max-w-xl mx-auto lg:mx-0 leading-relaxed">
-            Explora nuestras secciones organizadas por precio y estilo, revisa si son por paquetería o a pedido, y escríbenos directo al WhatsApp <strong>76705085</strong> con un clic.
-          </p>
-          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
-            <a href="#catalogo"
-               class="px-6 py-3 rounded-full bg-mauve text-white text-sm font-medium hover:bg-mauveDark transition shadow-md">
-              Ver Catálogo
-            </a>
-            <button id="heroDrawerBtn" type="button"
-                    class="px-6 py-3 rounded-full bg-white text-plum border border-blushDeep hover:border-mauve text-sm font-medium transition">
-              Abrir Menú Pinterest
-            </button>
-          </div>
-        </div>
-
-        <!-- Composición visual con marco en arco -->
-        <div class="lg:col-span-6 reveal-on-scroll">
-          <div class="relative max-w-md mx-auto">
-            <div class="arch-frame bg-white p-2.5 shadow-xl border border-blushDeep">
-              <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=80"
-                   onerror="this.src='https://placehold.co/700x860/9C5B79/FFFFFF?text=Arya+Store'"
-                   alt="Estilo editorial Arya Store en tonos rosa y malva"
-                   class="w-full h-[380px] sm:h-[460px] object-cover arch-frame" />
-            </div>
-            <!-- Tarjeta flotante de modalidad -->
-            <div class="mt-4 sm:mt-0 sm:absolute sm:-bottom-4 sm:-left-6 bg-white rounded-2xl p-4 shadow-lg border border-blushDeep max-w-xs mx-auto sm:mx-0">
-              <p class="text-[11px] uppercase tracking-widest text-mauve font-semibold">Atención Directa</p>
-              <p class="font-editorial text-xl font-bold text-plum">WhatsApp · 76705085</p>
-              <p class="text-xs text-plum/75 mt-0.5">Paquetería y artículos a pedido coordinados al instante.</p>
-            </div>
-          </div>
-        </div>
-
+  <!-- Hero sin fotos -->
+  <section id="inicio" class="pt-8 sm:pt-12 pb-4 bg-gradient-to-b from-blushDeep/70 via-blush to-blush">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5">
+      <span class="inline-block px-4 py-1.5 rounded-full bg-white text-mauve text-xs font-semibold tracking-widest uppercase border border-blushDeep">
+        Conectado a Google Sheets · Sin fotos precargadas
+      </span>
+      <h1 class="font-editorial text-4xl sm:text-6xl lg:text-7xl font-bold leading-[1.04] text-plum">
+        Tu catálogo en vivo, <span class="italic text-mauve font-semibold">listo para tus artículos</span>.
+      </h1>
+      <p class="text-sm sm:text-base text-plum/80 max-w-2xl mx-auto leading-relaxed">
+        Las tarjetas muestran espacio reservado limpio hasta que cargues tus artículos desde Google Sheets.
+        <strong>Ganga</strong> aplica para precios de <strong>10 Bs o menos</strong> y <strong>Joyitas</strong> para <strong>60 Bs o más</strong>.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+        <a href="#catalogo" class="px-6 py-3 rounded-full bg-mauve text-white text-sm font-medium hover:bg-mauveDark transition shadow-md">
+          Ir al Catálogo
+        </a>
+        <a href="#catalogos-web" class="px-6 py-3 rounded-full bg-white text-plum border border-blushDeep hover:border-mauve text-sm font-medium transition">
+          Cotizar Catálogo Web
+        </a>
       </div>
     </div>
 
-    <!-- Separador ondulado hacia sección malva -->
     <svg class="wave-divider mt-10 text-mauve" viewBox="0 0 1440 100" preserveAspectRatio="none">
-      <path fill="currentColor"
-            d="M0,40 C180,95 360,0 540,45 C720,90 900,10 1080,50 C1260,90 1350,25 1440,40 L1440,100 L0,100 Z"></path>
+      <path fill="currentColor" d="M0,40 C180,95 360,0 540,45 C720,90 900,10 1080,50 C1260,90 1350,25 1440,40 L1440,100 L0,100 Z"></path>
     </svg>
   </section>
 
-  <!-- Franja malva destacada con las 4 secciones solicitadas -->
+  <!-- Franja de categorías sin fotos -->
   <section id="destacados" class="bg-mauve text-white py-10 sm:py-14">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-2xl mx-auto mb-8 reveal-on-scroll">
-        <p class="text-xs uppercase tracking-[0.25em] text-blushDeep mb-2">Secciones de Arya Store</p>
-        <h2 class="font-editorial text-3xl sm:text-5xl font-bold">Elige tu sección favorita</h2>
-        <p class="text-sm sm:text-base text-blush/90 mt-2">
-          Ganga hasta 10 Bs, Normalitos de 10 a 40 Bs, Premium desde 40 Bs y Accesorios.
-        </p>
+      <div class="text-center max-w-2xl mx-auto mb-8">
+        <p class="text-xs uppercase tracking-[0.25em] text-blushDeep mb-2">Categorías</p>
+        <h2 class="font-editorial text-3xl sm:text-5xl font-bold">Explora por sección y rango</h2>
       </div>
 
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 reveal-on-scroll">
-        <button type="button" data-quick-filter="Ganga"
-                class="quick-cat-card group bg-white/10 hover:bg-white/20 backdrop-blur-xs border border-white/20 rounded-2xl p-3 text-left transition">
-          <div class="rounded-xl overflow-hidden aspect-[4/4] mb-3 bg-plum/30">
-            <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=600&q=80"
-                 onerror="this.src='https://placehold.co/500x500/7C435E/FFFFFF?text=Ganga'"
-                 alt="Sección Ganga" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-          </div>
-          <p class="font-editorial text-xl font-semibold">Ganga</p>
-          <p class="text-xs text-blush/85">Máximo 10 Bs</p>
-        </button>
-
-        <button type="button" data-quick-filter="Normalitos"
-                class="quick-cat-card group bg-white/10 hover:bg-white/20 backdrop-blur-xs border border-white/20 rounded-2xl p-3 text-left transition">
-          <div class="rounded-xl overflow-hidden aspect-[4/4] mb-3 bg-plum/30">
-            <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=600&q=80"
-                 onerror="this.src='https://placehold.co/500x500/7C435E/FFFFFF?text=Normalitos'"
-                 alt="Sección Normalitos" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-          </div>
-          <p class="font-editorial text-xl font-semibold">Normalitos</p>
-          <p class="text-xs text-blush/85">De 10 Bs hasta 40 Bs</p>
-        </button>
-
-        <button type="button" data-quick-filter="Premium"
-                class="quick-cat-card group bg-white/10 hover:bg-white/20 backdrop-blur-xs border border-white/20 rounded-2xl p-3 text-left transition">
-          <div class="rounded-xl overflow-hidden aspect-[4/4] mb-3 bg-plum/30">
-            <img src="https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=600&q=80"
-                 onerror="this.src='https://placehold.co/500x500/7C435E/FFFFFF?text=Premium'"
-                 alt="Sección Premium" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-          </div>
-          <p class="font-editorial text-xl font-semibold">Premium</p>
-          <p class="text-xs text-blush/85">De 40 Bs en adelante</p>
-        </button>
-
-        <button type="button" data-quick-filter="Accesorios"
-                class="quick-cat-card group bg-white/10 hover:bg-white/20 backdrop-blur-xs border border-white/20 rounded-2xl p-3 text-left transition">
-          <div class="rounded-xl overflow-hidden aspect-[4/4] mb-3 bg-plum/30">
-            <img src="https://images.unsplash.com/photo-1583241800698-e8ab01830a07?auto=format&fit=crop&w=600&q=80"
-                 onerror="this.src='https://placehold.co/500x500/7C435E/FFFFFF?text=Accesorios'"
-                 alt="Sección Accesorios" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-          </div>
-          <p class="font-editorial text-xl font-semibold">Accesorios</p>
-          <p class="text-xs text-blush/85">Complementos y belleza</p>
-        </button>
-      </div>
+      <div id="categoryCards" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4"></div>
     </div>
   </section>
 
-  <!-- Separador ondulado de malva hacia rosa palo -->
   <div class="bg-blush">
     <svg class="wave-divider text-mauve" viewBox="0 0 1440 100" preserveAspectRatio="none">
-      <path fill="currentColor"
-            d="M0,0 L1440,0 L1440,55 C1240,15 1040,95 840,50 C640,5 440,95 240,45 C120,15 50,35 0,55 Z"></path>
+      <path fill="currentColor" d="M0,0 L1440,0 L1440,55 C1240,15 1040,95 840,50 C640,5 440,95 240,45 C120,15 50,35 0,55 Z"></path>
     </svg>
   </div>
 
-  <!-- Catálogo interactivo con filtros y cards estilo galería / Pinterest -->
+  <!-- Catálogo enlazado a Google Sheets -->
   <section id="catalogo" class="py-8 sm:py-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7 reveal-on-scroll">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
         <div>
-          <p class="text-xs uppercase tracking-[0.22em] text-mauve font-semibold">Catálogo Interactivo</p>
-          <h2 class="font-editorial text-3xl sm:text-5xl font-bold text-plum">Artículos Disponibles y Encargos</h2>
+          <p class="text-xs uppercase tracking-[0.22em] text-mauve font-semibold">Google Sheets Sync</p>
+          <h2 class="font-editorial text-3xl sm:text-5xl font-bold text-plum">Catálogo de Artículos</h2>
+          <p id="sheetStatus" class="text-xs sm:text-sm text-plum/75 mt-1">
+            Configura <code>SHEET_CSV_URL</code> para cargar tus filas automáticamente.
+          </p>
         </div>
 
-        <!-- Mostrar u ocultar Sold out + contador -->
         <div class="flex flex-wrap items-center gap-3">
           <span id="resultsCount" class="text-xs sm:text-sm text-plum/75 bg-white px-3.5 py-2 rounded-full border border-blushDeep">
-            Mostrando productos
+            0 artículos
           </span>
+          <button id="reloadSheetBtn" type="button"
+                  class="px-3.5 py-2 rounded-full bg-white text-plum border border-blushDeep hover:border-mauve text-xs sm:text-sm font-medium transition">
+            Actualizar Sheets
+          </button>
           <label class="inline-flex items-center gap-2 bg-white px-3.5 py-2 rounded-full border border-blushDeep text-xs sm:text-sm font-medium text-plum cursor-pointer select-none">
             <input id="showSoldOutToggle" type="checkbox" checked class="accent-mauve rounded" />
             <span>Mostrar Sold out</span>
@@ -481,1155 +251,377 @@
         </div>
       </div>
 
-      <!-- Barra de filtros interactivos -->
-      <div id="filterBar" class="flex flex-wrap items-center gap-2 mb-8 reveal-on-scroll">
-        <button type="button" data-filter="Todo"
-                class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-mauve text-white shadow-xs transition">
-          Todo
-        </button>
-        <button type="button" data-filter="Ganga"
-                class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-plum border border-blushDeep hover:border-mauve transition">
-          Ganga (≤ 10 Bs)
-        </button>
-        <button type="button" data-filter="Normalitos"
-                class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-plum border border-blushDeep hover:border-mauve transition">
-          Normalitos (10–40 Bs)
-        </button>
-        <button type="button" data-filter="Premium"
-                class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-plum border border-blushDeep hover:border-mauve transition">
-          Premium (40+ Bs)
-        </button>
-        <button type="button" data-filter="Accesorios"
-                class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-plum border border-blushDeep hover:border-mauve transition">
-          Accesorios
-        </button>
-        <button type="button" data-filter="A pedido"
-                class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-plum border border-blushDeep hover:border-mauve transition">
-          A pedido
-        </button>
-        <button type="button" data-filter="Paquetería"
-                class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-plum border border-blushDeep hover:border-mauve transition">
-          Paquetería
-        </button>
-      </div>
+      <!-- Filtros -->
+      <div id="filterBar" class="flex flex-wrap items-center gap-2 mb-8"></div>
 
-      <!-- Grid de tarjetas de productos -->
-      <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
-        <!-- Se renderiza dinámicamente desde JavaScript -->
-      </div>
+      <!-- Grid -->
+      <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
 
-      <!-- Estado vacío cuando un filtro no arroja resultados -->
+      <!-- Estado vacío -->
       <div id="emptyState" class="hidden text-center bg-white rounded-3xl p-10 border border-blushDeep mt-6">
-        <p class="font-editorial text-2xl sm:text-3xl font-bold text-plum mb-2">No hay artículos con este filtro</p>
-        <p class="text-sm text-plum/75 mb-5">Prueba cambiar de categoría o activar la opción de ver artículos agotados.</p>
+        <p class="font-editorial text-2xl sm:text-3xl font-bold text-plum mb-2">Sin artículos en esta vista</p>
+        <p class="text-sm text-plum/75 mb-5">
+          Agrega tus filas en Google Sheets (columnas: <code>nombre, categoria, precio, modalidad, estado, foto_url, descripcion</code>) o cambia de filtro.
+        </p>
         <button id="resetFiltersBtn" type="button"
                 class="px-5 py-2.5 rounded-full bg-mauve text-white text-sm font-medium hover:bg-mauveDark transition">
-          Ver todos los artículos
+          Ver Todo
         </button>
       </div>
-
     </div>
   </section>
 
-  <!-- Sección informativa sobre Paquetería y Pedidos -->
-  <section id="modalidades" class="py-10 sm:py-14">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="bg-white rounded-[2rem] p-6 sm:p-10 border border-blushDeep shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-center reveal-on-scroll">
-        <div class="lg:col-span-5">
-          <div class="arch-frame bg-blush p-2 border border-blushDeep max-w-xs mx-auto">
-            <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=700&q=80"
-                 onerror="this.src='https://placehold.co/500x620/F5DCE2/472536?text=Paqueteria+y+Pedidos'"
-                 alt="Entrega por paquetería y artículos a pedido"
-                 class="w-full h-72 object-cover arch-frame" />
-          </div>
-        </div>
-        <div class="lg:col-span-7 space-y-4">
-          <span class="text-xs uppercase tracking-[0.22em] text-mauve font-semibold">Cómo Trabajamos</span>
-          <h2 class="font-editorial text-3xl sm:text-5xl font-bold text-plum">
-            Paquetería y artículos a pedido, directo al WhatsApp
-          </h2>
-          <p class="text-sm sm:text-base text-plum/80 leading-relaxed">
-            Cada producto indica si se envía por <strong>Paquetería</strong> o si es <strong>A pedido</strong> (especialmente útil para ciertos artículos de maquillaje y belleza). Al tocar el botón de WhatsApp se abre automáticamente el chat con el número <strong>76705085</strong> y el mensaje listo con el nombre, precio en Bs. y modalidad.
-          </p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-            <div class="bg-blush rounded-2xl p-4 border border-blushDeep">
-              <p class="font-semibold text-sm text-plum">Modalidad A pedido</p>
-              <p class="text-xs text-plum/75 mt-1">Ideal para maquillaje, belleza o prendas especiales bajo encargo.</p>
-            </div>
-          </div>
-
-          <!-- Espacio de apoyo voluntario (enfoque comunitario / impulso a la tienda) -->
-          <div class="pt-3 border-t border-blushDeep/80">
-            <p class="text-xs uppercase tracking-[0.18em] text-mauve font-semibold mb-1">Aporte Voluntario</p>
-            <p class="text-xs sm:text-sm text-plum/80 mb-3">
-              Si deseas sumar un granito de arena a nuestras iniciativas comunitarias o apoyar el crecimiento de Arya Store, escríbenos por WhatsApp sin ningún compromiso.
+  <!-- Sección: Se realizan catálogos web — Cotiza -->
+  <section id="catalogos-web" class="py-10 sm:py-14">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-white rounded-[2rem] p-6 sm:p-10 border border-blushDeep shadow-sm space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="text-xs uppercase tracking-[0.22em] text-mauve font-semibold">Servicio Digital</span>
+            <h2 class="font-editorial text-3xl sm:text-5xl font-bold text-plum">Se realizan catálogos web · Cotiza</h2>
+            <p class="text-sm sm:text-base text-plum/80 mt-2 max-w-2xl">
+              Catálogos conectados a Google Sheets, filtros por categoría y precio, y pedido directo a WhatsApp con foto para tu tienda o emprendimiento.
             </p>
-            <div class="flex flex-wrap gap-2.5">
-              <a href="https://wa.me/59176705085?text=Hola%2C%20me%20gustar%C3%ADa%20consultar%20sobre%20el%20aporte%20solidario%20de%20Arya%20Store."
-                 target="_blank" rel="noopener noreferrer"
-                 class="px-4 py-2 rounded-full bg-blush text-plum border border-blushDeep hover:border-mauve text-xs font-semibold transition">
-                Aporte solidario
-              </a>
-              <a href="https://wa.me/59176705085?text=Hola%2C%20quiero%20hacer%20un%20aporte%20voluntario%20para%20impulsar%20Arya%20Store."
-                 target="_blank" rel="noopener noreferrer"
-                 class="px-4 py-2 rounded-full bg-white text-mauve border border-mauve/40 hover:bg-mauve hover:text-white text-xs font-semibold transition">
-                Apoyar la tienda
-              </a>
-            </div>
           </div>
+          <a id="quoteWhatsAppBtn"
+             href="https://wa.me/59176705085?text=Hola%2C%20quiero%20cotizar%20un%20cat%C3%A1logo%20web%20conectado%20a%20Google%20Sheets."
+             target="_blank" rel="noopener noreferrer"
+             class="px-6 py-3 rounded-full bg-mauve text-white text-sm font-medium hover:bg-mauveDark transition text-center shrink-0">
+            Cotizar por WhatsApp
+          </a>
+        </div>
+
+        <form id="quoteForm" class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+          <input type="text" id="quoteBusiness" required placeholder="Nombre de tu tienda o negocio"
+                 class="px-4 py-3 rounded-xl bg-blush border border-blushDeep text-sm text-plum focus:outline-none focus:border-mauve" />
+          <input type="text" id="quoteItems" required placeholder="Cantidad aprox. de artículos (ej. 80)"
+                 class="px-4 py-3 rounded-xl bg-blush border border-blushDeep text-sm text-plum focus:outline-none focus:border-mauve" />
+          <button type="submit"
+                  class="px-5 py-3 rounded-xl bg-plum text-white text-sm font-medium hover:bg-mauve transition">
+            Generar cotización en WhatsApp
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modalidades -->
+  <section id="modalidades" class="py-8 sm:py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-white rounded-[2rem] p-6 sm:p-10 border border-blushDeep grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-blush rounded-2xl p-5 border border-blushDeep">
+          <p class="font-semibold text-sm text-plum">Ganga (10 Bs o menos)</p>
+          <p class="text-xs text-plum/75 mt-1">Se calcula automáticamente según el precio en tu hoja de Google Sheets.</p>
+        </div>
+        <div class="bg-blush rounded-2xl p-5 border border-blushDeep">
+          <p class="font-semibold text-sm text-plum">Joyitas (60 Bs o más)</p>
+          <p class="text-xs text-plum/75 mt-1">Piezas destacadas de 60 Bs para arriba, visibles en su propia pestaña.</p>
+        </div>
+        <div class="bg-blush rounded-2xl p-5 border border-blushDeep">
+          <p class="font-semibold text-sm text-plum">WhatsApp con foto</p>
+          <p class="text-xs text-plum/75 mt-1">Incluye el enlace de la foto en el mensaje y usa compartir nativo si el navegador lo permite.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Pie de página limpio para clientes (sin botón visible de Admin) -->
-  <footer class="bg-plum text-blush py-10 px-4 sm:px-6 lg:px-8 mt-8">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-      <div class="flex items-center justify-center sm:justify-start gap-3">
-        <div class="arya-logo-circle w-11 h-11 border border-blushDeep/50 shrink-0">
-          <svg viewBox="0 0 120 120" class="w-full h-full" role="img" aria-label="Logo Arya Store">
-            <circle cx="60" cy="60" r="60" fill="#FFFDFB" />
-            <path d="M47 28 L44 18 L53 23 L60 15 L67 23 L76 18 L73 28 Z" fill="#F8E7B8" stroke="#C59B5F" stroke-width="1.6" stroke-linejoin="round" />
-            <text x="60" y="66" text-anchor="middle" fill="#F2A39B" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-weight="700" font-size="25">Arya</text>
-            <text x="60" y="92" text-anchor="middle" fill="#7D8B9E" font-family="'Cormorant Garamond', Georgia, serif" font-weight="700" font-size="23">St<tspan fill="#F4A88E">o</tspan>re</text>
-          </svg>
-        </div>
-        <div>
-          <p class="font-editorial text-2xl font-bold text-white">Arya Store</p>
-          <p class="text-xs text-blush/75">Ganga · Normalitos · Premium · Accesorios · WhatsApp +591 76705085</p>
-        </div>
-      </div>
-      <div class="text-xs text-blush/80">
-        <span>Consultas y pedidos directos al </span>
-        <a href="https://wa.me/59176705085?text=Hola%2C%20me%20interesa%20este%20art%C3%ADculo%20de%20Arya%20Store."
-           target="_blank" rel="noopener noreferrer"
-           class="underline font-semibold text-white hover:text-blushDeep transition">
-          +591 76705085
-        </a>
-      </div>
+  <footer class="bg-plum text-blush py-8 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+      <p class="font-editorial text-xl font-bold text-white">Arya Store</p>
+      <p>WhatsApp: +591 76705085 · Enlace directo a Google Sheets</p>
     </div>
   </footer>
 
-  <!-- Modal de Conexión a Hoja de Cálculo CSV (accesible desde el panel Admin oculto) -->
-  <div id="sheetModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-plum/55 backdrop-blur-xs p-4">
-    <div class="bg-blush w-full max-w-xl rounded-3xl border border-blushDeep shadow-2xl p-6 sm:p-7 max-h-[90vh] overflow-y-auto">
-      <div class="flex items-center justify-between border-b border-blushDeep pb-3 mb-4">
-        <div>
-          <p class="text-[11px] uppercase tracking-widest text-mauve font-semibold">Sin Base de Datos Pesada</p>
-          <h3 class="font-editorial text-2xl sm:text-3xl font-bold text-plum">Hoja de Cálculo (CSV)</h3>
-        </div>
-        <button id="closeSheetModalBtn" type="button" class="p-2 rounded-full bg-white text-plum border border-blushDeep hover:bg-mauve hover:text-white transition">
-          ✕
-        </button>
-      </div>
-
-      <p class="text-xs sm:text-sm text-plum/80 leading-relaxed mb-4">
-        Si publicas tu hoja de cálculo (por ejemplo en Google Sheets como CSV), pega aquí el enlace para cargar los productos automáticamente. Columnas sugeridas:
-        <code class="bg-white px-1.5 py-0.5 rounded text-mauve font-mono text-xs">id,nombre,precio,categoria,modalidad,estado,imagen,descripcion</code>.
-      </p>
-
-      <div class="space-y-3">
-        <label class="block text-xs font-semibold uppercase tracking-wider text-plum">URL pública CSV</label>
-        <input id="csvUrlInput" type="url" placeholder="https://docs.google.com/spreadsheets/d/.../export?format=csv"
-               class="w-full px-4 py-2.5 rounded-xl bg-white border border-blushDeep text-sm focus:outline-none focus:border-mauve" />
-        <div class="flex flex-wrap gap-2 pt-1">
-          <button id="loadCsvBtn" type="button"
-                  class="px-4 py-2.5 rounded-xl bg-mauve text-white text-sm font-medium hover:bg-mauveDark transition">
-            Cargar desde CSV
-          </button>
-          <button id="clearCsvBtn" type="button"
-                  class="px-4 py-2.5 rounded-xl bg-white text-plum border border-blushDeep text-sm font-medium hover:border-mauve transition">
-            Volver a datos locales
-          </button>
-        </div>
-      </div>
-
-      <div id="sheetStatusMsg" class="mt-4 text-xs font-medium text-plum bg-white rounded-xl p-3 border border-blushDeep hidden"></div>
-    </div>
-  </div>
-
-  <!-- Modal corto de Admin (PIN por defecto: 1234) -->
-  <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-plum/55 backdrop-blur-xs p-4">
-    <div class="bg-blush w-full max-w-3xl rounded-3xl border border-blushDeep shadow-2xl p-6 sm:p-7 max-h-[92vh] overflow-y-auto">
-      <div class="flex items-center justify-between border-b border-blushDeep pb-3 mb-5">
-        <div>
-          <p class="text-[11px] uppercase tracking-widest text-mauve font-semibold">Gestión Rápida · localStorage</p>
-          <h3 class="font-editorial text-2xl sm:text-3xl font-bold text-plum">Panel Admin Corto</h3>
-        </div>
-        <button id="closeAdminModalBtn" type="button" class="p-2 rounded-full bg-white text-plum border border-blushDeep hover:bg-mauve hover:text-white transition">
-          ✕
-        </button>
-      </div>
-
-      <!-- Bloqueo por PIN sencillo -->
-      <div id="adminPinGate" class="bg-white rounded-2xl p-6 border border-blushDeep text-center max-w-sm mx-auto space-y-4">
-        <p class="font-editorial text-2xl font-bold text-plum">Ingresa tu PIN de Admin</p>
-        <p class="text-xs text-plum/75">PIN de prueba configurado: <strong class="text-mauve">1234</strong></p>
-        <input id="adminPinInput" type="password" inputmode="numeric" maxlength="10" placeholder="••••"
-               class="w-full text-center tracking-[0.4em] text-lg font-semibold px-4 py-2.5 rounded-xl bg-blush border border-blushDeep focus:outline-none focus:border-mauve" />
-        <button id="verifyPinBtn" type="button"
-                class="w-full py-2.5 rounded-xl bg-mauve text-white text-sm font-medium hover:bg-mauveDark transition">
-          Desbloquear Panel
-        </button>
-        <p id="pinErrorMsg" class="text-xs text-red-700 font-medium hidden">PIN incorrecto. Intenta con 1234.</p>
-      </div>
-
-      <!-- Contenido del panel una vez desbloqueado -->
-      <div id="adminDashboard" class="hidden space-y-6">
-
-        <!-- Formulario para agregar nuevo producto -->
-        <form id="addProductForm" class="bg-white rounded-2xl p-5 border border-blushDeep space-y-4">
-          <h4 class="font-editorial text-2xl font-bold text-plum">Agregar Nuevo Artículo</h4>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-medium text-plum mb-1">Nombre del artículo</label>
-              <input id="prodName" type="text" required placeholder="Ej. Blusa americana o Labial"
-                     class="w-full px-3.5 py-2 rounded-xl bg-blush/60 border border-blushDeep text-sm focus:outline-none focus:border-mauve" />
-            </div>
-
-            <div>
-              <label class="block text-xs font-medium text-plum mb-1">Precio en Bs.</label>
-              <input id="prodPrice" type="number" min="0" step="1" required placeholder="Ej. 10, 25, 50"
-                     class="w-full px-3.5 py-2 rounded-xl bg-blush/60 border border-blushDeep text-sm focus:outline-none focus:border-mauve" />
-            </div>
-
-            <div>
-              <label class="block text-xs font-medium text-plum mb-1">Categoría / Sección</label>
-              <select id="prodCategory" class="w-full px-3.5 py-2 rounded-xl bg-blush/60 border border-blushDeep text-sm focus:outline-none focus:border-mauve">
-                <option value="Ganga">Ganga (hasta 10 Bs)</option>
-                <option value="Normalitos">Normalitos (10 a 40 Bs)</option>
-                <option value="Premium">Premium (40 Bs en adelante)</option>
-                <option value="Accesorios">Accesorios</option>
-              </select>
-            </div>
-
-            <div>
-              <label class="block text-xs font-medium text-plum mb-1">Modalidad</label>
-              <select id="prodModality" class="w-full px-3.5 py-2 rounded-xl bg-blush/60 border border-blushDeep text-sm focus:outline-none focus:border-mauve">
-                <option value="Paquetería">Paquetería</option>
-                <option value="A pedido">A pedido</option>
-              </select>
-            </div>
-
-            <div>
-              <label class="block text-xs font-medium text-plum mb-1">Estado inicial</label>
-              <select id="prodStatus" class="w-full px-3.5 py-2 rounded-xl bg-blush/60 border border-blushDeep text-sm focus:outline-none focus:border-mauve">
-                <option value="Disponible">Disponible</option>
-                <option value="Sold out">Sold out</option>
-              </select>
-            </div>
-
-            <div>
-              <label class="block text-xs font-medium text-plum mb-1">URL de imagen (opcional)</label>
-              <input id="prodImage" type="url" placeholder="https://..."
-                     class="w-full px-3.5 py-2 rounded-xl bg-blush/60 border border-blushDeep text-sm focus:outline-none focus:border-mauve" />
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-xs font-medium text-plum mb-1">Descripción corta (talla, tono, detalle)</label>
-            <input id="prodDesc" type="text" placeholder="Ej. Talla M · Excelente estado · Envío por paquetería"
-                   class="w-full px-3.5 py-2 rounded-xl bg-blush/60 border border-blushDeep text-sm focus:outline-none focus:border-mauve" />
-          </div>
-
-          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-            <button type="submit"
-                    class="px-5 py-2.5 rounded-xl bg-mauve text-white text-sm font-medium hover:bg-mauveDark transition">
-              + Guardar Artículo
-            </button>
-            <span id="adminFeedback" class="text-xs font-medium text-mauve"></span>
-          </div>
-        </form>
-
-        <!-- Acciones rápidas de exportación y restauración -->
-        <div class="flex flex-wrap items-center justify-between gap-2 bg-white rounded-2xl p-4 border border-blushDeep">
-          <span class="text-xs font-medium text-plum">Exportar catálogo para hoja / respaldo:</span>
-          <div class="flex flex-wrap gap-2">
-            <button id="openSheetFromAdminBtn" type="button"
-                    class="px-3.5 py-2 rounded-xl bg-mauve text-white hover:bg-mauveDark text-xs font-semibold transition">
-              Hoja CSV
-            </button>
-            <button id="exportCsvBtn" type="button"
-                    class="px-3.5 py-2 rounded-xl bg-blush text-plum border border-blushDeep hover:border-mauve text-xs font-semibold transition">
-              Descargar CSV
-            </button>
-            <button id="exportJsonBtn" type="button"
-                    class="px-3.5 py-2 rounded-xl bg-blush text-plum border border-blushDeep hover:border-mauve text-xs font-semibold transition">
-              Copiar JSON
-            </button>
-            <button id="restoreDemoBtn" type="button"
-                    class="px-3.5 py-2 rounded-xl bg-white text-red-700 border border-red-200 hover:bg-red-50 text-xs font-semibold transition">
-              Restaurar ejemplos
-            </button>
-          </div>
-        </div>
-
-        <!-- Lista de productos en Admin para alternar Sold out, modalidad o borrar -->
-        <div class="bg-white rounded-2xl p-5 border border-blushDeep">
-          <h4 class="font-editorial text-2xl font-bold text-plum mb-3">Gestionar Artículos Existentes</h4>
-          <div id="adminProductList" class="divide-y divide-blushDeep">
-            <!-- Se llena con JS -->
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </div>
-
-  <!-- Toast / mensaje flotante no intrusivo -->
-  <div id="toastBanner"
-       class="fixed bottom-5 right-5 z-50 hidden bg-plum text-white text-xs sm:text-sm px-4 py-3 rounded-2xl shadow-xl border border-mauve">
-  </div>
-
   <script>
-    /**
-     * Configuración principal de la tienda y persistencia local.
-     * Número de WhatsApp de destino: +591 76705085
-     */
-    const WHATSAPP_NUMBER = "59176705085";
-    const STORAGE_KEY_PRODUCTS = "miel_malva_productos_v1";
-    const STORAGE_KEY_CSV_URL = "miel_malva_csv_url_v1";
-    const DEFAULT_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT37XZ50tp_ReD9JdWVni6Rrr7bWy-bpnbe_cGAQDDFMZSYKdhFGxxQUMcWFPq01KUZl7Hw2Zrb2Bt3/pub?output=csv";
-    const ADMIN_PIN = "1234";
+    // 1) PEGA AQUÍ EL LINK CSV PUBLICADO DE TU GOOGLE SHEETS (Archivo -> Compartir -> Publicar en la web -> CSV)
+    const SHEET_CSV_URL = "";
 
-    // Productos iniciales de ejemplo alineados a Ganga (<=10 Bs), Normalitos (10-40 Bs), Premium (40+ Bs) y Accesorios
-    const DEFAULT_PRODUCTS = [
-      {
-        id: "1",
-        nombre: "Scrunchie Satinado Rosa & Malva",
-        precio: 8,
-        categoria: "Ganga",
-        modalidad: "Paquetería",
-        estado: "Disponible",
-        imagen: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=800&q=80",
-        descripcion: "Sección Ganga (máximo 10 Bs) · Suave y ligero · Envío por paquetería."
-      },
-      {
-        id: "2",
-        nombre: "Blusa Casual Americana Talla S/M",
-        precio: 25,
-        categoria: "Normalitos",
-        modalidad: "Paquetería",
-        estado: "Disponible",
-        imagen: "https://images.unsplash.com/photo-1485462537746-965f33f7f6a7?auto=format&fit=crop&w=800&q=80",
-        descripcion: "Sección Normalitos (10 a 40 Bs) · Corte favorecedor · Paquetería."
-      },
-      {
-        id: "3",
-        nombre: "Vestido Midi Editorial Rosa Palo",
-        precio: 65,
-        categoria: "Premium",
-        modalidad: "Paquetería",
-        estado: "Disponible",
-        imagen: "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=800&q=80",
-        descripcion: "Sección Premium (40 Bs en adelante) · Acabado delicado · Paquetería."
-      },
-      {
-        id: "4",
-        nombre: "Aros Dorados con Perla & Rubor a Pedido",
-        precio: 35,
-        categoria: "Accesorios",
-        modalidad: "A pedido",
-        estado: "Disponible",
-        imagen: "https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=800&q=80",
-        descripcion: "Sección Accesorios · Coordinado a pedido · Consulta tono por WhatsApp."
-      },
-      {
-        id: "5",
-        nombre: "Top Básico de Algodón Suave",
-        precio: 10,
-        categoria: "Ganga",
-        modalidad: "Paquetería",
-        estado: "Sold out",
-        imagen: "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=800&q=80",
-        descripcion: "Sección Ganga (máximo 10 Bs) · Artículo agotado."
-      },
-      {
-        id: "6",
-        nombre: "Chaqueta Denim Selección Especial",
-        precio: 85,
-        categoria: "Premium",
-        modalidad: "A pedido",
-        estado: "Disponible",
-        imagen: "https://images.unsplash.com/photo-1544022613-e87ca75a784a?auto=format&fit=crop&w=800&q=80",
-        descripcion: "Sección Premium (40 Bs en adelante) · Disponible a pedido."
-      }
+    const WHATSAPP_NUMBER = "59176705085";
+
+    const CATEGORIES = [
+      { key: "Pantalones", label: "Pantalones", hint: "Categoría" },
+      { key: "Faldas", label: "Faldas", hint: "Categoría" },
+      { key: "Poleras", label: "Poleras", hint: "Categoría" },
+      { key: "Vestidos", label: "Vestidos", hint: "Categoría" },
+      { key: "Chaquetas", label: "Chaquetas", hint: "Categoría" },
+      { key: "Accesorios varios", label: "Accesorios varios", hint: "Categoría" },
+      { key: "Ganga", label: "Ganga", hint: "10 Bs o menos" },
+      { key: "Joyitas", label: "Joyitas", hint: "60 Bs o más" }
     ];
 
-    // Estado de la aplicación
+    const FILTER_TABS = [
+      "Todo",
+      "Pantalones",
+      "Faldas",
+      "Poleras",
+      "Vestidos",
+      "Chaquetas",
+      "Accesorios varios",
+      "Ganga",
+      "Joyitas",
+      "A pedido",
+      "Paquetería"
+    ];
+
     let state = {
-      products: [],
-      activeFilter: "Todo",
+      filter: "Todo",
       showSoldOut: true,
-      isAdminUnlocked: false,
-      csvUrl: ""
+      items: []
     };
 
-    /**
-     * Muestra una notificación breve en pantalla sin usar alert().
-     */
-    function showToast(message) {
-      const toast = document.getElementById("toastBanner");
-      if (!toast) return;
-      toast.textContent = message;
-      toast.classList.remove("hidden");
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => {
-        toast.classList.add("hidden");
-      }, 3200);
-    }
-
-    /**
-     * Guarda el catálogo actual en localStorage.
-     */
-    function saveProductsToStorage() {
-      try {
-        localStorage.setItem(STORAGE_KEY_PRODUCTS, JSON.stringify(state.products));
-      } catch (err) {
-        console.error("Error guardando productos en localStorage:", err);
-      }
-    }
-
-    /**
-     * Carga productos guardados o los productos iniciales por defecto.
-     */
-    function loadInitialProducts() {
-      try {
-        const savedCsvUrl = localStorage.getItem(STORAGE_KEY_CSV_URL);
-        state.csvUrl = savedCsvUrl || DEFAULT_CSV_URL;
-        const inputEl = document.getElementById("csvUrlInput");
-        if (inputEl) inputEl.value = state.csvUrl;
-
-        const raw = localStorage.getItem(STORAGE_KEY_PRODUCTS);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            state.products = parsed;
-            return;
+    function parseCSV(text) {
+      const lines = text.trim().split(/\r?\n/).filter(Boolean);
+      if (lines.length < 2) return [];
+      const headers = lines[0].split(",").map(h => h.trim().toLowerCase().replace(/^"|"$/g, ""));
+      return lines.slice(1).map((line, idx) => {
+        const cols = [];
+        let cur = "";
+        let inQuotes = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (ch === '"') {
+            inQuotes = !inQuotes;
+          } else if (ch === "," && !inQuotes) {
+            cols.push(cur.trim());
+            cur = "";
+          } else {
+            cur += ch;
           }
         }
-      } catch (err) {
-        console.error("Error leyendo productos de localStorage:", err);
-      }
-      state.products = [...DEFAULT_PRODUCTS];
-    }
-
-    /**
-     * Construye el enlace directo a WhatsApp (+591 76705085) con el mensaje del artículo.
-     */
-    function buildWhatsAppUrl(product) {
-      const nombre = product.nombre || "este artículo";
-      const precio = Number(product.precio) || 0;
-      const modalidad = product.modalidad ? ` (${product.modalidad})` : "";
-      const text = `Hola, me interesa este artículo: ${nombre} — Bs. ${precio}${modalidad}`;
-      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
-    }
-
-    /**
-     * Intenta convertir enlaces de Google Sheets a su formato directo de exportación CSV.
-     */
-    function normalizeGoogleSheetCsvUrl(rawUrl) {
-      const trimmed = String(rawUrl || "").trim();
-
-      // Si pegaron un código <iframe>, extraer primero la URL del atributo src
-      const iframeSrcMatch = trimmed.match(/src=["']([^"']+)["']/i);
-      const candidate = iframeSrcMatch ? iframeSrcMatch[1].replace(/&amp;/g, "&").trim() : trimmed;
-
-      // Enlaces publicados en la web tipo .../pubhtml o .../pub?widget=true...
-      const pubMatch = candidate.match(/^(https:\/\/docs\.google\.com\/spreadsheets\/d\/e\/[a-zA-Z0-9-_]+)\/pub(?:html)?(?:\?(.*))?$/i);
-      if (pubMatch) {
-        const basePubUrl = `${pubMatch[1]}/pub`;
-        const rawQuery = pubMatch[2] || "";
-        const params = new URLSearchParams(rawQuery);
-        params.delete("widget");
-        params.delete("headers");
-        params.set("output", "csv");
-        return `${basePubUrl}?${params.toString()}`;
-      }
-
-      // Enlaces normales de edición o visualización tipo .../spreadsheets/d/<ID>/edit
-      const editMatch = candidate.match(/https:\/\/docs\.google\.com\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
-      if (editMatch && !candidate.includes("export?format=csv") && !candidate.includes("/pub?")) {
-        const gidMatch = candidate.match(/[?#&]gid=([0-9]+)/);
-        const gidParam = gidMatch ? `&gid=${gidMatch[1]}` : "";
-        return `https://docs.google.com/spreadsheets/d/${editMatch[1]}/export?format=csv${gidParam}`;
-      }
-
-      return candidate;
-    }
-
-    /**
-     * Convierte enlaces de visualización de archivo en GitHub (blob) a enlace directo raw.
-     */
-    function normalizeImageUrl(rawUrl) {
-      const trimmed = String(rawUrl || "").trim();
-      if (!trimmed) return "";
-
-      if (/^https?:\/\/github\.com\/[^/]+\/[^/]+\/blob\/.+\?raw=true$/i.test(trimmed)) {
-        return trimmed;
-      }
-
-      const ghBlobMatch = trimmed.match(/^https?:\/\/github\.com\/([^/]+)\/([^/]+)\/blob\/(.+)$/i);
-      if (ghBlobMatch) {
-        const [, owner, repo, pathAndRef] = ghBlobMatch;
-        return `https://raw.githubusercontent.com/${owner}/${repo}/${pathAndRef}`;
-      }
-
-      return trimmed;
-    }
-
-    /**
-     * Filtra los productos según sección/modalidad activa (incluyendo rangos de precio) y opción Sold out.
-     */
-    function getFilteredProducts() {
-      return state.products.filter((item) => {
-        const isSoldOut = String(item.estado).toLowerCase() === "sold out";
-        if (!state.showSoldOut && isSoldOut) {
-          return false;
-        }
-
-        const price = Number(item.precio) || 0;
-        const cat = String(item.categoria || "").toLowerCase();
-        const mod = String(item.modalidad || "").toLowerCase();
-
-        if (state.activeFilter === "Todo") {
-          return true;
-        }
-        if (state.activeFilter === "Ganga") {
-          return cat === "ganga" || (cat !== "accesorios" && price <= 10);
-        }
-        if (state.activeFilter === "Normalitos") {
-          return cat === "normalitos" || (cat !== "accesorios" && price > 10 && price <= 40);
-        }
-        if (state.activeFilter === "Premium") {
-          return cat === "premium" || (cat !== "accesorios" && price > 40);
-        }
-        if (state.activeFilter === "Accesorios") {
-          return cat === "accesorios";
-        }
-        if (state.activeFilter === "A pedido" || state.activeFilter === "Paquetería") {
-          return mod === state.activeFilter.toLowerCase();
-        }
-        return cat === state.activeFilter.toLowerCase();
+        cols.push(cur.trim());
+        const row = {};
+        headers.forEach((h, i) => { row[h] = (cols[i] || "").replace(/^"|"$/g, ""); });
+        return {
+          id: row.id || String(idx + 1),
+          nombre: row.nombre || "Artículo sin nombre",
+          categoria: row.categoria || "",
+          precio: Number(String(row.precio || "0").replace(/[^\d.]/g, "")) || 0,
+          modalidad: row.modalidad || "Paquetería",
+          estado: (row.estado || "Disponible").toLowerCase(),
+          foto_url: row.foto_url || "",
+          descripcion: row.descripcion || ""
+        };
       });
     }
 
-    /**
-     * Actualiza la apariencia visual de los botones de filtro.
-     */
-    function syncFilterButtons() {
-      document.querySelectorAll(".filter-pill").forEach((btn) => {
-        const isSelected = btn.dataset.filter === state.activeFilter;
-        btn.className = isSelected
-          ? "filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-mauve text-white shadow-xs transition"
-          : "filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-plum border border-blushDeep hover:border-mauve transition";
-      });
+    function matchesFilter(item, filter) {
+      if (filter === "Todo") return true;
+      if (filter === "Ganga") return item.precio > 0 && item.precio <= 10;
+      if (filter === "Joyitas") return item.precio >= 60;
+      if (filter === "A pedido" || filter === "Paquetería") {
+        return item.modalidad.toLowerCase().includes(filter.toLowerCase());
+      }
+      return item.categoria.toLowerCase() === filter.toLowerCase();
+    }
 
-      document.querySelectorAll(".drawer-filter-btn").forEach((btn) => {
-        const isSelected = btn.dataset.drawerFilter === state.activeFilter;
-        btn.className = isSelected
-          ? "drawer-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-mauve text-white transition"
-          : "drawer-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-plum border border-blushDeep hover:border-mauve transition";
+    function buildWhatsAppMessage(item) {
+      const lines = [
+        `Hola Arya Store, me interesa este artículo:`,
+        `• Nombre: ${item.nombre}`,
+        `• Categoría: ${item.categoria || "General"}`,
+        `• Precio: ${item.precio} Bs`,
+        `• Modalidad: ${item.modalidad}`
+      ];
+      if (item.foto_url) {
+        lines.push(`• Foto: ${item.foto_url}`);
+      }
+      return encodeURIComponent(lines.join("\n"));
+    }
+
+    async function shareOrWhatsApp(item) {
+      const text = decodeURIComponent(buildWhatsAppMessage(item));
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${buildWhatsAppMessage(item)}`;
+
+      if (navigator.share && item.foto_url) {
+        try {
+          await navigator.share({
+            title: item.nombre,
+            text,
+            url: item.foto_url
+          });
+          return;
+        } catch (_) {
+          // Si el usuario cancela o el navegador no soporta compartir archivo, abre WhatsApp con enlace de foto
+        }
+      }
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+    }
+
+    function renderCategoryCards() {
+      const container = document.getElementById("categoryCards");
+      container.innerHTML = CATEGORIES.map(cat => `
+        <button type="button" data-filter="${cat.key}"
+                class="bg-white/10 hover:bg-white/20 border border-white/20 rounded-2xl p-4 text-left transition">
+          <p class="font-editorial text-xl font-semibold text-white">${cat.label}</p>
+          <p class="text-xs text-blush/85 mt-0.5">${cat.hint}</p>
+        </button>
+      `).join("");
+
+      container.querySelectorAll("[data-filter]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          setFilter(btn.dataset.filter);
+          document.getElementById("catalogo").scrollIntoView({ behavior: "smooth" });
+        });
       });
     }
 
-    /**
-     * Renderiza las tarjetas de productos en el catálogo.
-     */
+    function renderFilters() {
+      const bar = document.getElementById("filterBar");
+      const drawer = document.getElementById("drawerFilters");
+
+      const pillHtml = (label) => {
+        const active = state.filter === label;
+        return `
+          <button type="button" data-filter="${label}"
+                  class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition ${
+                    active
+                      ? "bg-mauve text-white shadow-xs"
+                      : "bg-white text-plum border border-blushDeep hover:border-mauve"
+                  }">
+            ${label}
+          </button>
+        `;
+      };
+
+      bar.innerHTML = FILTER_TABS.map(pillHtml).join("");
+      drawer.innerHTML = FILTER_TABS.map(pillHtml).join("");
+
+      document.querySelectorAll("[data-filter]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          setFilter(btn.dataset.filter);
+          closeDrawer();
+        });
+      });
+    }
+
     function renderProducts() {
-      syncFilterButtons();
-
       const grid = document.getElementById("productsGrid");
-      const emptyState = document.getElementById("emptyState");
+      const empty = document.getElementById("emptyState");
       const countEl = document.getElementById("resultsCount");
-      const filtered = getFilteredProducts();
 
-      countEl.textContent = `${filtered.length} ${filtered.length === 1 ? "artículo" : "artículos"} · Filtro: ${state.activeFilter}`;
+      const filtered = state.items.filter(item => {
+        const isSoldOut = item.estado.includes("sold") || item.estado.includes("agot");
+        if (!state.showSoldOut && isSoldOut) return false;
+        return matchesFilter(item, state.filter);
+      });
 
-      if (filtered.length === 0) {
+      countEl.textContent = `${filtered.length} artículo${filtered.length === 1 ? "" : "s"}`;
+
+      if (!filtered.length) {
         grid.innerHTML = "";
-        emptyState.classList.remove("hidden");
+        empty.classList.remove("hidden");
         return;
       }
 
-      emptyState.classList.add("hidden");
-      const fallbackImg = "https://placehold.co/600x750/F5DCE2/472536?text=Articulo";
-
-      grid.innerHTML = filtered.map((product) => {
-        const isSoldOut = String(product.estado).toLowerCase() === "sold out";
-        const safeName = escapeHtml(product.nombre);
-        const safeCat = escapeHtml(product.categoria);
-        const safeMod = escapeHtml(product.modalidad);
-        const safeDesc = escapeHtml(product.descripcion || "");
-        const safeImg = escapeAttr(product.imagen || fallbackImg);
-        const waUrl = buildWhatsAppUrl(product);
-
-        const modalityBadgeClass =
-          product.modalidad === "A pedido"
-            ? "bg-blushDeep text-plum border border-roseSoft"
-            : "bg-mauve/10 text-mauve border border-mauve/25";
-
-        const actionButtonHtml = isSoldOut
-          ? `<button type="button" disabled
-                     class="w-full py-2.5 px-4 rounded-xl bg-stone-200 text-stone-500 text-xs sm:text-sm font-semibold cursor-not-allowed">
-               Sold out — No disponible
-             </button>`
-          : `<a href="${waUrl}" target="_blank" rel="noopener noreferrer"
-                class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-mauve text-white text-xs sm:text-sm font-semibold hover:bg-mauveDark transition shadow-xs">
-               <span>Pedir por WhatsApp</span>
-               <span aria-hidden="true">→</span>
-             </a>`;
+      empty.classList.add("hidden");
+      grid.innerHTML = filtered.map(item => {
+        const isSoldOut = item.estado.includes("sold") || item.estado.includes("agot");
+        const priceTag = item.precio > 0 && item.precio <= 10
+          ? "Ganga (≤ 10 Bs)"
+          : item.precio >= 60
+            ? "Joyitas (≥ 60 Bs)"
+            : item.categoria || "Catálogo";
 
         return `
-          <article class="product-card bg-white rounded-3xl overflow-hidden border border-blushDeep shadow-sm flex flex-col justify-between ${isSoldOut ? "opacity-85" : ""}">
-            <div>
-              <div class="relative aspect-[4/4.6] overflow-hidden bg-blush">
-                <img src="${safeImg}"
-                     onerror="this.src='${fallbackImg}'"
-                     alt="${safeName}"
-                     class="w-full h-full object-cover" />
-
-                <!-- Etiqueta superior izquierda: Categoría -->
-                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 text-plum text-[11px] font-semibold shadow-xs">
-                  ${safeCat}
-                </span>
-
-                <!-- Etiqueta superior derecha: Sold out o Disponible -->
-                <span class="absolute top-3 right-3 px-3 py-1 rounded-full text-[11px] font-semibold shadow-xs ${
-                  isSoldOut
-                    ? "bg-plum text-white"
-                    : "bg-blush text-mauve border border-blushDeep"
-                }">
-                  ${isSoldOut ? "Sold out" : "Disponible"}
-                </span>
-              </div>
-
-              <div class="p-5 space-y-2.5">
-                <div class="flex items-start justify-between gap-3">
-                  <h3 class="font-editorial text-2xl font-bold text-plum leading-snug">
-                    ${safeName}
-                  </h3>
-                  <span class="shrink-0 font-semibold text-base sm:text-lg text-mauve">
-                    Bs. ${Number(product.precio) || 0}
-                  </span>
-                </div>
-
-                <div>
-                  <span class="inline-block px-3 py-1 rounded-full text-[11px] font-medium ${modalityBadgeClass}">
-                    ${safeMod}
-                  </span>
-                </div>
-
-                ${safeDesc ? `<p class="text-xs sm:text-sm text-plum/75 leading-relaxed">${safeDesc}</p>` : ""}
-              </div>
+          <article class="product-card bg-white rounded-3xl border border-blushDeep overflow-hidden flex flex-col">
+            <div class="h-52 bg-blush/70 flex flex-col items-center justify-center p-4 text-center border-b border-blushDeep">
+              ${
+                item.foto_url
+                  ? `<img src="${item.foto_url}" alt="${item.nombre}" class="w-full h-full object-cover rounded-2xl" />`
+                  : `<span class="text-xs uppercase tracking-widest text-mauve font-semibold">Espacio para foto</span>
+                     <span class="text-xs text-plum/65 mt-1">Agrega foto_url en Google Sheets</span>`
+              }
             </div>
+            <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2 text-xs">
+                  <span class="px-2.5 py-1 rounded-full bg-blush text-mauve font-semibold">${priceTag}</span>
+                  <span class="text-plum/70">${item.modalidad}</span>
+                </div>
+                <h3 class="font-editorial text-2xl font-bold text-plum">${item.nombre}</h3>
+                ${item.descripcion ? `<p class="text-xs text-plum/75">${item.descripcion}</p>` : ""}
+              </div>
 
-            <div class="px-5 pb-5 pt-1">
-              ${actionButtonHtml}
+              <div class="flex items-center justify-between pt-2 border-t border-blushDeep/70">
+                <span class="font-semibold text-base text-plum">
+                  ${item.precio ? `${item.precio} Bs` : "Consultar"}
+                  ${isSoldOut ? `<span class="ml-2 text-xs text-mauve uppercase">Sold out</span>` : ""}
+                </span>
+                <button type="button" data-wa-id="${item.id}"
+                        class="px-4 py-2 rounded-full bg-mauve text-white text-xs font-medium hover:bg-mauveDark transition">
+                  WhatsApp + foto
+                </button>
+              </div>
             </div>
           </article>
         `;
       }).join("");
+
+      grid.querySelectorAll("[data-wa-id]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const item = state.items.find(x => x.id === btn.dataset.waId);
+          if (item) shareOrWhatsApp(item);
+        });
+      });
     }
 
-    /**
-     * Renderiza la lista de gestión dentro del modal de Admin.
-     */
-    function renderAdminList() {
-      const container = document.getElementById("adminProductList");
-      if (state.products.length === 0) {
-        container.innerHTML = `<p class="text-sm text-plum/70 py-4">No hay productos registrados todavía.</p>`;
+    function setFilter(filter) {
+      state.filter = filter;
+      renderFilters();
+      renderProducts();
+    }
+
+    async function loadFromGoogleSheets() {
+      const statusEl = document.getElementById("sheetStatus");
+      if (!SHEET_CSV_URL) {
+        state.items = [];
+        statusEl.innerHTML = 'Sin URL configurada: pega tu CSV de Google Sheets en <code>SHEET_CSV_URL</code>.';
+        renderProducts();
         return;
       }
 
-      container.innerHTML = state.products.map((item) => {
-        const isSoldOut = String(item.estado).toLowerCase() === "sold out";
-        return `
-          <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <p class="font-semibold text-sm text-plum">
-                ${escapeHtml(item.nombre)}
-                <span class="text-mauve font-semibold ml-1">Bs. ${Number(item.precio) || 0}</span>
-              </p>
-              <p class="text-xs text-plum/70">
-                ${escapeHtml(item.categoria)} · <span class="font-medium">${escapeHtml(item.modalidad)}</span> ·
-                <span class="${isSoldOut ? "text-red-700 font-semibold" : "text-emerald-700 font-semibold"}">
-                  ${isSoldOut ? "Sold out" : "Disponible"}
-                </span>
-              </p>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-2">
-              <button type="button" onclick="toggleSoldOut('${item.id}')"
-                      class="px-3 py-1.5 rounded-lg text-xs font-medium bg-blush text-plum border border-blushDeep hover:border-mauve transition">
-                ${isSoldOut ? "Marcar Disponible" : "Marcar Sold out"}
-              </button>
-              <button type="button" onclick="toggleModality('${item.id}')"
-                      class="px-3 py-1.5 rounded-lg text-xs font-medium bg-blush text-plum border border-blushDeep hover:border-mauve transition">
-                Cambiar a ${item.modalidad === "A pedido" ? "Paquetería" : "A pedido"}
-              </button>
-              <button type="button" onclick="deleteProduct('${item.id}')"
-                      class="px-3 py-1.5 rounded-lg text-xs font-medium bg-red-50 text-red-700 border border-red-200 hover:bg-red-100 transition">
-                Borrar
-              </button>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    /**
-     * Alterna entre Disponible y Sold out para un producto.
-     */
-    window.toggleSoldOut = function (id) {
-      state.products = state.products.map((item) => {
-        if (item.id === id) {
-          const nextStatus = String(item.estado).toLowerCase() === "sold out" ? "Disponible" : "Sold out";
-          return { ...item, estado: nextStatus };
-        }
-        return item;
-      });
-      saveProductsToStorage();
-      renderProducts();
-      renderAdminList();
-      showToast("Estado de disponibilidad actualizado.");
-    };
-
-    /**
-     * Alterna entre Paquetería y A pedido para un producto.
-     */
-    window.toggleModality = function (id) {
-      state.products = state.products.map((item) => {
-        if (item.id === id) {
-          const nextMod = item.modalidad === "A pedido" ? "Paquetería" : "A pedido";
-          return { ...item, modalidad: nextMod };
-        }
-        return item;
-      });
-      saveProductsToStorage();
-      renderProducts();
-      renderAdminList();
-      showToast("Modalidad actualizada.");
-    };
-
-    /**
-     * Elimina un producto por su ID.
-     */
-    window.deleteProduct = function (id) {
-      state.products = state.products.filter((item) => item.id !== id);
-      saveProductsToStorage();
-      renderProducts();
-      renderAdminList();
-      showToast("Artículo eliminado.");
-    };
-
-    /**
-     * Parsea líneas CSV sencillas respetando comillas dobles.
-     */
-    function parseCsvText(csvText) {
-      const lines = csvText
-        .split(/\r?\n/)
-        .map((l) => l.trim())
-        .filter((l) => l.length > 0);
-
-      if (lines.length < 2) {
-        throw new Error("El archivo CSV no contiene filas de datos.");
-      }
-
-      const splitRow = (row) => {
-        const result = [];
-        let current = "";
-        let inQuotes = false;
-        for (let i = 0; i < row.length; i++) {
-          const ch = row[i];
-          if (ch === '"') {
-            inQuotes = !inQuotes;
-          } else if (ch === "," && !inQuotes) {
-            result.push(current.trim());
-            current = "";
-          } else {
-            current += ch;
-          }
-        }
-        result.push(current.trim());
-        return result;
-      };
-
-      const headers = splitRow(lines[0]).map((h) => h.toLowerCase());
-      const rows = [];
-
-      for (let i = 1; i < lines.length; i++) {
-        const cols = splitRow(lines[i]);
-        const obj = {};
-        headers.forEach((h, idx) => {
-          obj[h] = cols[idx] || "";
-        });
-
-        if (obj.nombre) {
-          rows.push({
-            id: obj.id || String(Date.now() + i),
-            nombre: obj.nombre,
-            precio: Number(obj.precio || obj.precio_bs) || 0,
-            categoria: obj.categoria || "Normalitos",
-            modalidad: obj.modalidad || "Paquetería",
-            estado: obj.estado || "Disponible",
-            imagen: normalizeImageUrl(obj.imagen || obj.imagen_url || ""),
-            descripcion: obj.descripcion || ""
-          });
-        }
-      }
-
-      if (rows.length === 0) {
-        throw new Error("No se encontraron artículos válidos en el CSV.");
-      }
-      return rows;
-    }
-
-    /**
-     * Carga productos desde una URL CSV pública.
-     */
-    async function fetchProductsFromCsv(url) {
-      const statusBox = document.getElementById("sheetStatusMsg");
-      statusBox.classList.remove("hidden");
-      statusBox.textContent = "Cargando hoja CSV...";
-
-      const normalizedUrl = normalizeGoogleSheetCsvUrl(url);
-
+      statusEl.textContent = "Cargando artículos desde Google Sheets...";
       try {
-        const response = await fetch(normalizedUrl);
-        if (!response.ok) {
-          throw new Error(`No se pudo descargar el CSV (código ${response.status}).`);
-        }
-        const csvText = await response.text();
-        if (/<html[\s>]|<!doctype html/i.test(csvText)) {
-          throw new Error("La URL devolvió una página HTML en vez de un CSV. Publícala como CSV en Google Sheets.");
-        }
-        const loaded = parseCsvText(csvText);
-
-        state.products = loaded;
-        state.csvUrl = normalizedUrl;
-        const inputEl = document.getElementById("csvUrlInput");
-        if (inputEl) inputEl.value = normalizedUrl;
-        localStorage.setItem(STORAGE_KEY_CSV_URL, normalizedUrl);
-        saveProductsToStorage();
-
-        renderProducts();
-        renderAdminList();
-
-        statusBox.textContent = `Se cargaron ${loaded.length} artículos desde la hoja CSV.`;
-        showToast("Catálogo sincronizado desde hoja CSV.");
+        const res = await fetch(`${SHEET_CSV_URL}${SHEET_CSV_URL.includes("?") ? "&" : "?"}t=${Date.now()}`);
+        const csv = await res.text();
+        state.items = parseCSV(csv);
+        statusEl.textContent = `Sincronizado con Google Sheets (${state.items.length} filas).`;
       } catch (err) {
-        console.warn("No se pudo leer el CSV remoto, usando catálogo local:", err);
-        statusBox.classList.add("hidden");
-        renderProducts();
-        renderAdminList();
-        showToast("Mostrando catálogo guardado en el navegador.");
+        statusEl.textContent = "No se pudo leer Google Sheets. Verifica que esté publicado en la web como CSV.";
       }
-    }
-
-    /**
-     * Exporta el catálogo actual como descarga CSV.
-     */
-    function downloadCatalogCsv() {
-      const headers = ["id", "nombre", "precio", "categoria", "modalidad", "estado", "imagen", "descripcion"];
-      const escapeCsvField = (val) => `"${String(val ?? "").replace(/"/g, '""')}"`;
-      const csvLines = [
-        headers.join(","),
-        ...state.products.map((p) =>
-          headers.map((h) => escapeCsvField(p[h])).join(",")
-        )
-      ];
-
-      const blob = new Blob([csvLines.join("\n")], { type: "text/csv;charset=utf-8;" });
-      const link = document.createElement("a");
-      link.href = URL.createObjectURL(blob);
-      link.download = "catalogo_miel_malva.csv";
-      link.click();
-      URL.revokeObjectURL(link.href);
-      showToast("Archivo CSV descargado.");
-    }
-
-    /**
-     * Copia el JSON del catálogo al portapapeles usando execCommand para máxima compatibilidad.
-     */
-    function copyCatalogJson() {
-      const jsonStr = JSON.stringify(state.products, null, 2);
-      const tempArea = document.createElement("textarea");
-      tempArea.value = jsonStr;
-      document.body.appendChild(tempArea);
-      tempArea.select();
-      try {
-        document.execCommand("copy");
-        showToast("JSON copiado al portapapeles.");
-      } catch (err) {
-        showToast("No se pudo copiar automáticamente.");
-      }
-      document.body.removeChild(tempArea);
-    }
-
-    /**
-     * Escapado básico de HTML para evitar inyección en textos.
-     */
-    function escapeHtml(str) {
-      return String(str ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-    }
-
-    function escapeAttr(str) {
-      return String(str ?? "").replace(/"/g, "&quot;");
-    }
-
-    /**
-     * Control del menú deslizable lateral estilo Pinterest.
-     */
-    function setDrawerOpen(open) {
-      const backdrop = document.getElementById("drawerBackdrop");
-      const panel = document.getElementById("pinterestDrawer");
-      if (open) {
-        backdrop.classList.add("open");
-        panel.classList.add("open");
-      } else {
-        backdrop.classList.remove("open");
-        panel.classList.remove("open");
-      }
-    }
-
-    /**
-     * Configura animaciones al hacer scroll con IntersectionObserver.
-     */
-    function initScrollReveal() {
-      const elements = document.querySelectorAll(".reveal-on-scroll");
-      if (!("IntersectionObserver" in window)) {
-        elements.forEach((el) => el.classList.add("is-visible"));
-        return;
-      }
-
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("is-visible");
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.12 }
-      );
-
-      elements.forEach((el) => observer.observe(el));
-    }
-
-    /**
-     * Inicialización general de eventos.
-     */
-    document.addEventListener("DOMContentLoaded", () => {
-      loadInitialProducts();
       renderProducts();
-      renderAdminList();
-      initScrollReveal();
+    }
 
-      // Si había una URL CSV guardada previamente, intenta refrescarla
-      if (state.csvUrl) {
-        fetchProductsFromCsv(state.csvUrl);
-      }
+    const drawer = document.getElementById("pinterestDrawer");
+    const backdrop = document.getElementById("drawerBackdrop");
+    function openDrawer() { drawer.classList.add("open"); backdrop.classList.add("open"); }
+    function closeDrawer() { drawer.classList.remove("open"); backdrop.classList.remove("open"); }
 
-      // Modal Admin con PIN (oculto para clientes; se abre con 5 toques al logo, #admin o Ctrl+Shift+A)
-      const adminModal = document.getElementById("adminModal");
-      const syncAdminGate = () => {
-        document.getElementById("adminPinGate").classList.toggle("hidden", state.isAdminUnlocked);
-        document.getElementById("adminDashboard").classList.toggle("hidden", !state.isAdminUnlocked);
-      };
+    document.getElementById("openDrawerBtn").addEventListener("click", openDrawer);
+    document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
+    backdrop.addEventListener("click", closeDrawer);
 
-      const openAdmin = () => {
-        syncAdminGate();
-        adminModal.classList.remove("hidden");
-        adminModal.classList.add("flex");
-      };
-      const closeAdmin = () => {
-        adminModal.classList.add("hidden");
-        adminModal.classList.remove("flex");
-      };
-
-      // Acceso discreto 1: pulsar 5 veces el logo redondo de Arya Store
-      let logoTapCount = 0;
-      let logoTapTimer = null;
-      document.getElementById("secretLogoTrigger").addEventListener("click", () => {
-        logoTapCount += 1;
-        clearTimeout(logoTapTimer);
-        logoTapTimer = setTimeout(() => {
-          logoTapCount = 0;
-        }, 1600);
-
-        if (logoTapCount >= 5) {
-          logoTapCount = 0;
-          openAdmin();
-        }
-      });
-
-      // Acceso discreto 2: hash #admin en la URL o atajo Ctrl+Shift+A
-      const checkAdminHash = () => {
-        if (window.location.hash.toLowerCase() === "#admin") {
-          openAdmin();
-        }
-      };
-      window.addEventListener("hashchange", checkAdminHash);
-      checkAdminHash();
-
-      document.addEventListener("keydown", (e) => {
-        if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "a") {
-          e.preventDefault();
-          openAdmin();
-        }
-      });
-
-      // Menú lateral Pinterest
-      document.getElementById("openDrawerBtn").addEventListener("click", () => setDrawerOpen(true));
-      document.getElementById("heroDrawerBtn").addEventListener("click", () => setDrawerOpen(true));
-      document.getElementById("closeDrawerBtn").addEventListener("click", () => setDrawerOpen(false));
-      document.getElementById("drawerBackdrop").addEventListener("click", () => setDrawerOpen(false));
-
-      document.querySelectorAll(".drawer-filter-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          state.activeFilter = btn.dataset.drawerFilter;
-          renderProducts();
-          setDrawerOpen(false);
-          document.getElementById("catalogo").scrollIntoView({ behavior: "smooth" });
-        });
-      });
-
-      // Tarjetas rápidas de la sección malva
-      document.querySelectorAll(".quick-cat-card").forEach((card) => {
-        card.addEventListener("click", () => {
-          state.activeFilter = card.dataset.quickFilter;
-          renderProducts();
-          document.getElementById("catalogo").scrollIntoView({ behavior: "smooth" });
-        });
-      });
-
-      // Filtros principales del catálogo
-      document.querySelectorAll(".filter-pill").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          state.activeFilter = btn.dataset.filter;
-          renderProducts();
-        });
-      });
-
-      document.getElementById("showSoldOutToggle").addEventListener("change", (e) => {
-        state.showSoldOut = e.target.checked;
-        renderProducts();
-      });
-
-      document.getElementById("resetFiltersBtn").addEventListener("click", () => {
-        state.activeFilter = "Todo";
-        state.showSoldOut = true;
-        document.getElementById("showSoldOutToggle").checked = true;
-        renderProducts();
-      });
-
-      // Modal Hoja CSV (accesible desde el interior del Admin desbloqueado)
-      const sheetModal = document.getElementById("sheetModal");
-      const openSheet = () => {
-        sheetModal.classList.remove("hidden");
-        sheetModal.classList.add("flex");
-      };
-      const closeSheet = () => {
-        sheetModal.classList.add("hidden");
-        sheetModal.classList.remove("flex");
-      };
-
-      document.getElementById("openSheetFromAdminBtn").addEventListener("click", openSheet);
-      document.getElementById("closeSheetModalBtn").addEventListener("click", closeSheet);
-
-      document.getElementById("loadCsvBtn").addEventListener("click", () => {
-        const url = document.getElementById("csvUrlInput").value.trim();
-        if (!url) {
-          const statusBox = document.getElementById("sheetStatusMsg");
-          statusBox.classList.remove("hidden");
-          statusBox.textContent = "Por favor ingresa una URL válida de archivo CSV.";
-          return;
-        }
-        fetchProductsFromCsv(url);
-      });
-
-      document.getElementById("clearCsvBtn").addEventListener("click", () => {
-        state.csvUrl = DEFAULT_CSV_URL;
-        localStorage.setItem(STORAGE_KEY_CSV_URL, DEFAULT_CSV_URL);
-        document.getElementById("csvUrlInput").value = DEFAULT_CSV_URL;
-        state.products = [...DEFAULT_PRODUCTS];
-        saveProductsToStorage();
-        renderProducts();
-        renderAdminList();
-        const statusBox = document.getElementById("sheetStatusMsg");
-        statusBox.classList.remove("hidden");
-        statusBox.textContent = "Se restauraron los productos locales de ejemplo y se mantuvo tu enlace CSV de Google Sheets.";
-        showToast("Modo local restaurado.");
-      });
-
-      document.getElementById("closeAdminModalBtn").addEventListener("click", closeAdmin);
-
-      document.getElementById("verifyPinBtn").addEventListener("click", () => {
-        const pinVal = document.getElementById("adminPinInput").value.trim();
-        const errorEl = document.getElementById("pinErrorMsg");
-        if (pinVal === ADMIN_PIN) {
-          state.isAdminUnlocked = true;
-          errorEl.classList.add("hidden");
-          syncAdminGate();
-          renderAdminList();
-        } else {
-          errorEl.classList.remove("hidden");
-        }
-      });
-
-      // Agregar producto desde Admin
-      document.getElementById("addProductForm").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const nombre = document.getElementById("prodName").value.trim();
-        const precio = Number(document.getElementById("prodPrice").value);
-        const categoria = document.getElementById("prodCategory").value;
-        const modalidad = document.getElementById("prodModality").value;
-        const estado = document.getElementById("prodStatus").value;
-        const imagen = normalizeImageUrl(document.getElementById("prodImage").value.trim()) ||
-          "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=800&q=80";
-        const descripcion = document.getElementById("prodDesc").value.trim();
-
-        if (!nombre || precio <= 0) return;
-
-        const newItem = {
-          id: String(Date.now()),
-          nombre,
-          precio,
-          categoria,
-          modalidad,
-          estado,
-          imagen,
-          descripcion
-        };
-
-        state.products.unshift(newItem);
-        saveProductsToStorage();
-        renderProducts();
-        renderAdminList();
-
-        e.target.reset();
-        document.getElementById("adminFeedback").textContent = "Artículo agregado correctamente.";
-        showToast("Nuevo artículo añadido al catálogo.");
-      });
-
-      document.getElementById("exportCsvBtn").addEventListener("click", downloadCatalogCsv);
-      document.getElementById("exportJsonBtn").addEventListener("click", copyCatalogJson);
-      document.getElementById("restoreDemoBtn").addEventListener("click", () => {
-        state.products = [...DEFAULT_PRODUCTS];
-        saveProductsToStorage();
-        renderProducts();
-        renderAdminList();
-        showToast("Catálogo de ejemplo restaurado.");
-      });
+    document.getElementById("showSoldOutToggle").addEventListener("change", (e) => {
+      state.showSoldOut = e.target.checked;
+      renderProducts();
     });
+
+    document.getElementById("resetFiltersBtn").addEventListener("click", () => setFilter("Todo"));
+    document.getElementById("reloadSheetBtn").addEventListener("click", loadFromGoogleSheets);
+
+    document.getElementById("quoteForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const biz = document.getElementById("quoteBusiness").value.trim();
+      const items = document.getElementById("quoteItems").value.trim();
+      const msg = encodeURIComponent(
+        `Hola Arya Store, quiero cotizar un catálogo web conectado a Google Sheets.\n• Negocio: ${biz}\n• Artículos aprox.: ${items}`
+      );
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank", "noopener,noreferrer");
+    });
+
+    renderCategoryCards();
+    renderFilters();
+    loadFromGoogleSheets();
   </script>
 </body>
 </html>
