@@ -44,7 +44,6 @@
       font-family: "Cormorant Garamond", Georgia, serif;
     }
 
-    /* ===== ANIMACIONES Y TRANSICIONES ===== */
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(28px); }
       to { opacity: 1; transform: translateY(0); }
@@ -254,6 +253,7 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h11" />
           </svg>
         </button>
+        <!-- Logo: 5 clics abren el panel oculto de Admin -->
         <button id="secretLogoTrigger" type="button" title="Arya Store"
                 class="arya-logo-circle w-11 h-11 sm:w-12 sm:h-12 rounded-full overflow-hidden bg-[#FFFDFB] border border-cream/30 shrink-0 focus:outline-none">
           <svg viewBox="0 0 120 120" class="w-full h-full" role="img" aria-label="Logo circular Arya Store">
@@ -335,7 +335,7 @@
         <span class="text-[11px] uppercase tracking-[0.32em] text-cream/60 mb-4">Tablero Arya Store · Edición Diciembre</span>
         <h1 class="font-editorial text-5xl sm:text-6xl lg:text-7xl font-semibold leading-[0.98] text-cream">Arya Store</h1>
         <p class="text-sm sm:text-base text-cream/75 max-w-md mt-5 leading-relaxed">
-          Moda curada, ganga desde 10 Bs y joyitas desde 60 Bs. Catálogo sincronizado con Google Sheets y pedidos directos a WhatsApp con foto.
+          Moda curada, ganga desde 10 Bs y joyitas desde 60 Bs. Catálogo actualizado y pedidos directos a WhatsApp con foto.
         </p>
         <div class="flex flex-wrap gap-3 mt-8">
           <a href="#catalogo" class="px-7 py-3 rounded-full bg-cream text-wineDeep text-sm font-semibold hover:bg-white transition">Explorar catálogo</a>
@@ -347,7 +347,7 @@
       </div>
       <div class="lg:col-span-7 relative min-h-[380px] overflow-hidden">
         <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1400&q=80"
-             onerror="this.src='https://placehold.co/1200x1000/4A0D16/F3E9DC?text=Arya+Store'"
+             onerror="this.onerror=null; this.src='https://placehold.co/1200x1000/4A0D16/F3E9DC?text=Arya+Store';"
              alt="Estilo editorial Arya Store"
              class="absolute inset-0 w-full h-full object-cover transition duration-700 hover:scale-105" />
         <div class="absolute inset-0 bg-gradient-to-t from-wineDeep/80 via-wineDeep/10 to-transparent"></div>
@@ -373,33 +373,19 @@
           “Cada pieza está pensada para acompañarte más allá del momento en que la eliges.”
         </p>
         <p class="text-sm text-cream/65 mt-4 max-w-xl leading-relaxed">
-          Inspirada en la moda editorial y la estética cuidada, Arya Store reúne prendas, accesorios y joyitas seleccionadas una a una. Catálogo vivo, conectado a Google Sheets y con atención directa por WhatsApp.
+          Inspirada en la moda editorial y la estética cuidada, Arya Store reúne prendas, accesorios y joyitas seleccionadas una a una. Catálogo vivo y atención directa por WhatsApp.
         </p>
       </div>
     </div>
     <div class="hairline mt-14"></div>
   </section>
 
-  <!-- CATÁLOGO -->
+  <!-- CATÁLOGO (LIMPIO PARA EL CLIENTE) -->
   <section id="catalogo" class="bg-wineDeep py-14 sm:py-20">
     <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14">
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 reveal-on-scroll">
-        <div>
-          <p class="text-[11px] uppercase tracking-[0.3em] text-cream/55">Colecciones</p>
-          <h2 class="font-editorial text-4xl sm:text-5xl font-semibold text-cream mt-2">Piezas que se quedan contigo</h2>
-          <p id="sheetSyncStatus" class="text-xs text-cream/60 mt-2">
-            <span id="syncDot" class="sync-dot"></span>
-            <span id="syncText">Sincronización Google Sheets: cargando...</span>
-          </p>
-        </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <span id="resultsCount" class="text-xs text-cream/70 bg-cream/5 px-3.5 py-2 rounded-full border border-cream/15">Mostrando productos</span>
-          <button id="reloadSheetBtn" type="button" class="px-3.5 py-2 rounded-full bg-cream/5 text-cream border border-cream/15 hover:border-cream/50 text-xs font-medium transition">Sync Sheets</button>
-          <label class="inline-flex items-center gap-2 bg-cream/5 px-3.5 py-2 rounded-full border border-cream/15 text-xs font-medium text-cream cursor-pointer select-none">
-            <input id="showSoldOutToggle" type="checkbox" checked class="accent-cream rounded" />
-            <span>Mostrar Sold out</span>
-          </label>
-        </div>
+      <div class="mb-8 reveal-on-scroll">
+        <p class="text-[11px] uppercase tracking-[0.3em] text-cream/55">Colecciones</p>
+        <h2 class="font-editorial text-4xl sm:text-5xl font-semibold text-cream mt-2">Piezas que se quedan contigo</h2>
       </div>
 
       <div id="filterBar" class="flex flex-wrap items-center gap-2 mb-10 reveal-on-scroll">
@@ -421,7 +407,7 @@
 
       <div id="emptyState" class="hidden text-center bg-cream/5 rounded-3xl p-10 border border-cream/15 mt-6">
         <p class="font-editorial text-2xl sm:text-3xl font-bold text-cream mb-2">No hay artículos con este filtro</p>
-        <p class="text-sm text-cream/70 mb-5">Prueba cambiar de categoría o activar la opción de ver artículos agotados.</p>
+        <p class="text-sm text-cream/70 mb-5">Prueba cambiar de categoría.</p>
         <button id="resetFiltersBtn" type="button" class="px-5 py-2.5 rounded-full bg-cream text-wineDeep text-sm font-medium hover:bg-white transition">Ver todos los artículos</button>
       </div>
     </div>
@@ -457,7 +443,7 @@
       <div class="lg:col-span-5">
         <div class="arch-frame border border-cream/15 p-2 max-w-xs mx-auto">
           <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=700&q=80"
-               onerror="this.src='https://placehold.co/500x620/4A0D16/F3E9DC?text=Paqueteria+y+Pedidos'"
+               onerror="this.onerror=null; this.src='https://placehold.co/500x620/4A0D16/F3E9DC?text=Paqueteria+y+Pedidos';"
                alt="Entrega por paquetería y artículos a pedido"
                class="w-full h-72 object-cover arch-frame transition duration-700 hover:scale-105" />
         </div>
@@ -545,17 +531,48 @@
     </div>
   </div>
 
-  <!-- ADMIN MODAL -->
-  <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4">
-    <div class="bg-wine border border-cream/20 rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4">
+  <!-- PANEL OCULTO ADMIN (5 clics en el logo) -->
+  <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="bg-wine border border-cream/20 rounded-3xl max-w-2xl w-full max-h-[92vh] overflow-y-auto p-6 shadow-2xl space-y-5">
       <div class="flex items-center justify-between border-b border-cream/15 pb-3">
         <div>
           <p class="text-[11px] uppercase tracking-widest text-cream/55 font-semibold">Acceso Discreto</p>
-          <h3 class="font-editorial text-2xl font-bold text-cream">Agregar artículo rápido (local)</h3>
+          <h3 class="font-editorial text-2xl font-bold text-cream">Panel de Administración</h3>
         </div>
-        <button id="closeAdminModal" type="button" class="p-2 rounded-full bg-cream/10 text-cream border border-cream/20">✕</button>
+        <button id="closeAdminModal" type="button" class="p-2 rounded-full bg-cream/10 text-cream border border-cream/20 hover:bg-cream hover:text-wineDeep transition">✕</button>
       </div>
+
+      <!-- Conexión Google Sheets -->
+      <div class="bg-cream/5 border border-cream/15 rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <p class="text-xs font-semibold uppercase tracking-wider text-cream/80">Google Sheets (CSV)</p>
+          <span id="adminSyncStatus" class="text-[11px] text-cream/60 flex items-center">
+            <span id="syncDot" class="sync-dot offline"></span>
+            <span id="syncText">Sin configurar</span>
+          </span>
+        </div>
+        <input id="sheetUrlInput" type="url" placeholder="Pega aquí el enlace CSV publicado de Google Sheets"
+               class="w-full px-3.5 py-2.5 rounded-xl bg-wineDeep border border-cream/20 text-cream text-xs placeholder-cream/40" />
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="saveSheetUrlBtn" type="button"
+                  class="px-4 py-2 rounded-full bg-cream text-wineDeep text-xs font-semibold hover:bg-white transition">
+            Guardar URL y sincronizar
+          </button>
+          <button id="reloadSheetBtn" type="button"
+                  class="px-4 py-2 rounded-full bg-cream/10 text-cream border border-cream/20 hover:border-cream text-xs font-medium transition">
+            Sync Sheets
+          </button>
+          <label class="inline-flex items-center gap-2 bg-cream/10 px-3.5 py-2 rounded-full border border-cream/20 text-xs font-medium text-cream cursor-pointer select-none">
+            <input id="showSoldOutToggle" type="checkbox" checked class="accent-cream rounded" />
+            <span>Mostrar Sold out</span>
+          </label>
+          <span id="resultsCount" class="text-[11px] text-cream/65 ml-auto">Mostrando productos</span>
+        </div>
+      </div>
+
+      <!-- Agregar artículo rápido local -->
       <form id="adminAddForm" class="space-y-3 text-xs sm:text-sm">
+        <p class="text-xs font-semibold uppercase tracking-wider text-cream/80">Agregar artículo rápido (local)</p>
         <input id="admName" type="text" required placeholder="Nombre del artículo" class="w-full px-3.5 py-2.5 rounded-xl bg-cream/5 border border-cream/20 text-cream placeholder-cream/40" />
         <div class="grid grid-cols-2 gap-3">
           <input id="admPrice" type="number" min="1" step="1" required placeholder="Precio en Bs." class="w-full px-3.5 py-2.5 rounded-xl bg-cream/5 border border-cream/20 text-cream placeholder-cream/40" />
@@ -581,7 +598,7 @@
         </div>
         <input id="admImage" type="url" required placeholder="URL de la foto (https://...)" class="w-full px-3.5 py-2.5 rounded-xl bg-cream/5 border border-cream/20 text-cream placeholder-cream/40" />
         <textarea id="admDescription" rows="2" placeholder="Descripción (opcional)" class="w-full px-3.5 py-2.5 rounded-xl bg-cream/5 border border-cream/20 text-cream placeholder-cream/40"></textarea>
-        <button type="submit" class="w-full py-2.5 rounded-xl bg-cream text-wineDeep font-medium hover:bg-white transition">Guardar en catálogo</button>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-cream text-wineDeep font-medium hover:bg-white transition">Guardar en catálogo local</button>
       </form>
     </div>
   </div>
@@ -590,9 +607,11 @@
     const WHATSAPP_NUMBER = "59176705085";
 
     // ============================================================
-    // PEGA AQUÍ TU ENLACE CSV PUBLICADO DE GOOGLE SHEETS
+    // URL POR DEFECTO DE GOOGLE SHEETS (opcional)
+    // También puedes configurarla desde el Panel Admin (5 clics al logo)
     // ============================================================
-    const SHEET_CSV_URL = "";
+    const DEFAULT_SHEET_CSV_URL = "";
+    const STORAGE_SHEET_URL_KEY = "arya_sheet_csv_url";
 
     const FALLBACK_ITEMS = [
       {
@@ -607,7 +626,11 @@
       }
     ];
 
-    // Limpia y normaliza la URL de imagen que viene desde Google Sheets
+    function getSheetCsvUrl() {
+      return (localStorage.getItem(STORAGE_SHEET_URL_KEY) || DEFAULT_SHEET_CSV_URL || "").trim();
+    }
+
+    // Convierte enlaces de GitHub blob (+?raw=true) a raw.githubusercontent.com
     function cleanImageUrl(raw) {
       let url = String(raw || "").trim();
       url = url.replace(/^"|"$/g, "").trim();
@@ -615,7 +638,6 @@
       const hyperlinkMatch = url.match(/=HYPERLINK\(\s*"([^"]+)"/i);
       if (hyperlinkMatch) url = hyperlinkMatch[1].trim();
 
-      // GitHub blob (+ ?raw=true opcional) → raw.githubusercontent.com
       if (url.includes("github.com") && url.includes("/blob/")) {
         url = url
           .replace("github.com", "raw.githubusercontent.com")
@@ -624,7 +646,6 @@
           .replace(/\?.*$/i, "");
       }
 
-      // Google Drive → vista directa
       const driveMatch = url.match(/drive\.google\.com\/file\/d\/([^/]+)/);
       if (driveMatch) {
         url = `https://drive.google.com/uc?export=view&id=${driveMatch[1]}`;
@@ -635,7 +656,6 @@
       }
 
       if (url.includes("docs.google.com")) return "";
-
       return url;
     }
 
@@ -690,6 +710,7 @@
     const toastText = document.getElementById("toastText");
     const syncDot = document.getElementById("syncDot");
     const syncText = document.getElementById("syncText");
+    const sheetUrlInput = document.getElementById("sheetUrlInput");
     let toastTimeout = null;
 
     function showToast(message) {
@@ -736,7 +757,6 @@
       }).join("");
     }
 
-    // Parser CSV robusto
     function parseCSV(text) {
       const rows = [];
       let curRow = [];
@@ -785,22 +805,22 @@
     }
 
     async function loadGoogleSheetsCatalog() {
-      if (!syncText || !syncDot) return;
+      const sheetUrl = getSheetCsvUrl();
 
-      if (!SHEET_CSV_URL) {
+      if (!sheetUrl) {
         products = [...defaultProducts];
-        syncDot.classList.add("offline");
-        syncText.textContent = "Google Sheets: sin URL configurada (mostrando respaldo local).";
+        if (syncDot) syncDot.classList.add("offline");
+        if (syncText) syncText.textContent = "Sin URL configurada";
         renderProducts();
         return;
       }
 
-      syncDot.classList.remove("offline");
-      syncText.textContent = "Sincronizando con Google Sheets...";
+      if (syncDot) syncDot.classList.remove("offline");
+      if (syncText) syncText.textContent = "Sincronizando...";
 
       try {
-        const sep = SHEET_CSV_URL.includes("?") ? "&" : "?";
-        const res = await fetch(`${SHEET_CSV_URL}${sep}t=${Date.now()}`);
+        const sep = sheetUrl.includes("?") ? "&" : "?";
+        const res = await fetch(`${sheetUrl}${sep}t=${Date.now()}`);
         const csv = await res.text();
         const rows = parseCSV(csv);
 
@@ -819,17 +839,17 @@
               description: row.descripcion || row.description || ""
             };
           });
-          syncDot.classList.remove("offline");
-          syncText.textContent = `Google Sheets sincronizado (${products.length} artículos).`;
+          if (syncDot) syncDot.classList.remove("offline");
+          if (syncText) syncText.textContent = `Sincronizado (${products.length})`;
         } else {
           products = [...defaultProducts];
-          syncDot.classList.add("offline");
-          syncText.textContent = "Google Sheets vacío: mostrando respaldo local.";
+          if (syncDot) syncDot.classList.add("offline");
+          if (syncText) syncText.textContent = "Hoja vacía (respaldo local)";
         }
       } catch (_) {
         products = [...defaultProducts];
-        syncDot.classList.add("offline");
-        syncText.textContent = "No se pudo leer Google Sheets: mostrando respaldo local.";
+        if (syncDot) syncDot.classList.add("offline");
+        if (syncText) syncText.textContent = "Error al leer hoja (respaldo local)";
       }
 
       renderProducts();
@@ -887,7 +907,6 @@
       });
     }
 
-    // ====== MODAL GRANDE DE DETALLE ======
     const detailBackdrop = document.getElementById("detailModalBackdrop");
     const detailImage = document.getElementById("detailImage");
     const detailCategory = document.getElementById("detailCategory");
@@ -932,7 +951,6 @@
       }
 
       detailWhatsAppBtn.href = buildWhatsAppUrl(product);
-
       detailBackdrop.classList.add("open");
       document.body.style.overflow = "hidden";
     }
@@ -952,6 +970,8 @@
       if (e.key === "Escape") {
         closeDetailModal();
         closeDrawer();
+        adminModal.classList.add("hidden");
+        adminModal.classList.remove("flex");
       }
     });
 
@@ -982,7 +1002,9 @@
         return matchesFilter(p, activeFilter);
       });
       updateFilterButtonsUI();
-      resultsCount.textContent = `Mostrando ${filtered.length} ${filtered.length === 1 ? "artículo" : "artículos"}`;
+      if (resultsCount) {
+        resultsCount.textContent = `Mostrando ${filtered.length} ${filtered.length === 1 ? "artículo" : "artículos"}`;
+      }
 
       if (filtered.length === 0) {
         productsGrid.innerHTML = "";
@@ -1069,6 +1091,17 @@
       showToast("Actualizando desde Google Sheets...");
     });
 
+    document.getElementById("saveSheetUrlBtn").addEventListener("click", () => {
+      const url = (sheetUrlInput.value || "").trim();
+      if (!url) {
+        showToast("Pega primero el enlace CSV de tu Google Sheets.");
+        return;
+      }
+      localStorage.setItem(STORAGE_SHEET_URL_KEY, url);
+      loadGoogleSheetsCatalog();
+      showToast("URL guardada. Sincronizando catálogo...");
+    });
+
     const drawer = document.getElementById("pinterestDrawer");
     const backdrop = document.getElementById("drawerBackdrop");
     function openDrawer() { drawer.classList.add("open"); backdrop.classList.add("open"); }
@@ -1084,12 +1117,14 @@
       });
     });
 
+    // Panel Admin oculto: 5 clics en el logo
     let logoClicks = 0;
     const adminModal = document.getElementById("adminModal");
     document.getElementById("secretLogoTrigger").addEventListener("click", () => {
       logoClicks += 1;
       if (logoClicks >= 5) {
         logoClicks = 0;
+        if (sheetUrlInput) sheetUrlInput.value = getSheetCsvUrl();
         adminModal.classList.remove("hidden");
         adminModal.classList.add("flex");
       }
@@ -1116,7 +1151,7 @@
       e.target.reset();
       adminModal.classList.add("hidden");
       adminModal.classList.remove("flex");
-      showToast("Artículo agregado al catálogo.");
+      showToast("Artículo agregado al catálogo local.");
     });
 
     const observer = new IntersectionObserver((entries) => {
