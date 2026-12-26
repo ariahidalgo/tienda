@@ -43,46 +43,70 @@
     h1, h2, h3, .font-editorial {
       font-family: "Cormorant Garamond", Georgia, serif;
     }
-    .arch-frame {
-      border-top-left-radius: 9999px;
-      border-top-right-radius: 9999px;
-      border-bottom-left-radius: 20px;
-      border-bottom-right-radius: 20px;
-      overflow: hidden;
+
+    /* ===== ANIMACIONES Y TRANSICIONES ===== */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to { opacity: 1; transform: translateY(0); }
     }
-    .arya-logo-circle {
-      border-radius: 9999px;
-      overflow: hidden;
-      background-color: #FFFDFB;
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
     }
+    @keyframes zoomIn {
+      from { opacity: 0; transform: scale(0.94); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes softPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.65; }
+    }
+
     .reveal-on-scroll {
       opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(26px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .reveal-on-scroll.is-visible {
       opacity: 1;
       transform: translateY(0);
     }
+
     .product-card {
-      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-                  box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.4s ease;
+      cursor: pointer;
+      will-change: transform;
     }
     .product-card:hover {
-      transform: translateY(-6px) scale(1.015);
-      box-shadow: 0 20px 38px -12px rgba(0, 0, 0, 0.55);
+      transform: translateY(-8px) scale(1.015);
+      box-shadow: 0 26px 50px -16px rgba(0, 0, 0, 0.75);
+      border-color: rgba(243, 233, 220, 0.35);
     }
     .product-card img {
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
     }
     .product-card:hover img {
-      transform: scale(1.07);
+      transform: scale(1.08);
     }
+    .product-card .card-cta {
+      transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+    }
+    .product-card:hover .card-cta {
+      transform: translateX(4px);
+    }
+
+    /* Drawer lateral */
     .drawer-backdrop {
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.3s ease;
+      transition: opacity 0.35s ease;
     }
     .drawer-backdrop.open {
       opacity: 1;
@@ -90,38 +114,69 @@
     }
     .drawer-panel {
       transform: translateX(-100%);
-      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .drawer-panel.open {
       transform: translateX(0);
     }
-    .wave-divider {
-      display: block;
-      width: 100%;
-      height: 52px;
+
+    /* Modal grande de detalle */
+    .detail-modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
     }
-    @media (min-width: 768px) {
-      .wave-divider {
-        height: 76px;
-      }
+    .detail-modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
     }
+    .detail-modal-panel {
+      transform: scale(0.94) translateY(18px);
+      opacity: 0;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.35s ease;
+    }
+    .detail-modal-backdrop.open .detail-modal-panel {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+    }
+    .detail-modal-image {
+      animation: zoomIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .detail-modal-info > * {
+      animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .detail-modal-info > *:nth-child(1) { animation-delay: 0.05s; }
+    .detail-modal-info > *:nth-child(2) { animation-delay: 0.1s; }
+    .detail-modal-info > *:nth-child(3) { animation-delay: 0.15s; }
+    .detail-modal-info > *:nth-child(4) { animation-delay: 0.2s; }
+    .detail-modal-info > *:nth-child(5) { animation-delay: 0.25s; }
+    .detail-modal-info > *:nth-child(6) { animation-delay: 0.3s; }
+
     /* Línea fina editorial */
     .hairline {
       height: 1px;
-      background: rgba(243, 233, 220, 0.22);
+      background: rgba(243, 233, 220, 0.2);
     }
-    /* Mockups de sitios web creados (sin fotos de computadoras) */
+
+    /* Toast */
+    .toast-enter {
+      animation: slideDown 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Mockups de sitios web creados */
     .web-mockup {
       background: linear-gradient(160deg, #3A0A12 0%, #24060A 100%);
       border: 1px solid rgba(243, 233, 220, 0.14);
       border-radius: 1.25rem;
       overflow: hidden;
       box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.7);
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s ease, box-shadow 0.4s ease;
     }
     .web-mockup:hover {
-      transform: translateY(-6px);
-      border-color: rgba(243, 233, 220, 0.35);
+      transform: translateY(-8px);
+      border-color: rgba(243, 233, 220, 0.38);
+      box-shadow: 0 26px 55px -18px rgba(0, 0, 0, 0.85);
     }
     .web-mockup .browser-bar {
       display: flex;
@@ -132,61 +187,58 @@
       border-bottom: 1px solid rgba(243, 233, 220, 0.12);
     }
     .web-mockup .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 9999px;
+      width: 8px; height: 8px; border-radius: 9999px;
       background: rgba(243, 233, 220, 0.35);
     }
     .web-mockup .url-pill {
-      flex: 1;
-      height: 16px;
-      border-radius: 9999px;
-      background: rgba(243, 233, 220, 0.1);
-      margin-left: 8px;
+      flex: 1; height: 16px; border-radius: 9999px;
+      background: rgba(243, 233, 220, 0.1); margin-left: 8px;
     }
     .mockup-hero {
-      position: relative;
-      height: 150px;
-      overflow: hidden;
+      position: relative; height: 150px; overflow: hidden;
     }
     .mockup-hero img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0.85;
+      width: 100%; height: 100%; object-fit: cover; opacity: 0.85;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .web-mockup:hover .mockup-hero img {
+      transform: scale(1.06);
     }
     .mockup-hero::after {
-      content: "";
-      position: absolute;
-      inset: 0;
+      content: ""; position: absolute; inset: 0;
       background: linear-gradient(180deg, rgba(46, 7, 13, 0.15) 0%, rgba(46, 7, 13, 0.85) 100%);
     }
     .mockup-title {
-      position: absolute;
-      left: 14px;
-      bottom: 12px;
-      z-index: 2;
+      position: absolute; left: 14px; bottom: 12px; z-index: 2;
       font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 1.45rem;
-      line-height: 1.1;
-      color: #F3E9DC;
+      font-size: 1.45rem; line-height: 1.1; color: #F3E9DC;
     }
     .mockup-body {
-      padding: 12px 14px 14px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      padding: 12px 14px 14px; display: grid;
+      grid-template-columns: repeat(3, 1fr); gap: 8px;
     }
     .mockup-thumb {
-      height: 44px;
-      border-radius: 8px;
-      background: rgba(243, 233, 220, 0.12);
+      height: 44px; border-radius: 8px; background: rgba(243, 233, 220, 0.12);
     }
+
+    /* Scrollbar personalizada */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #2E070D; }
+    ::-webkit-scrollbar-thumb { background: rgba(243, 233, 220, 0.22); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(243, 233, 220, 0.4); }
+
+    .sync-dot {
+      display: inline-block; width: 8px; height: 8px; border-radius: 9999px;
+      background: #86efac; margin-right: 6px;
+      animation: softPulse 2s ease-in-out infinite;
+    }
+    .sync-dot.offline { background: #fca5a5; }
   </style>
 </head>
 <body class="bg-wineDeep text-cream selection:bg-cream selection:text-wineDeep">
 
-  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-cream text-wineDeep px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm">
+  <!-- Toast -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-[80] hidden max-w-sm bg-cream text-wineDeep px-4 py-3 rounded-2xl shadow-2xl text-xs sm:text-sm toast-enter">
     <span id="toastText"></span>
   </div>
 
@@ -209,7 +261,7 @@
           </svg>
         </button>
         <button id="secretLogoTrigger" type="button" title="Arya Store"
-                class="arya-logo-circle w-11 h-11 sm:w-12 sm:h-12 border border-cream/30 shrink-0 focus:outline-none">
+                class="arya-logo-circle w-11 h-11 sm:w-12 sm:h-12 rounded-full overflow-hidden bg-[#FFFDFB] border border-cream/30 shrink-0 focus:outline-none">
           <svg viewBox="0 0 120 120" class="w-full h-full" role="img" aria-label="Logo circular Arya Store">
             <circle cx="60" cy="60" r="60" fill="#FFFDFB" />
             <path d="M47 28 L44 18 L53 23 L60 15 L67 23 L76 18 L73 28 Z" fill="#F8E7B8" stroke="#C59B5F" stroke-width="1.6" stroke-linejoin="round" />
@@ -260,6 +312,7 @@
           <button type="button" data-drawer-filter="Todo" class="drawer-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-cream text-wineDeep transition">Todo</button>
           <button type="button" data-drawer-filter="Ganga" class="drawer-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-cream/10 text-cream border border-cream/20 hover:border-cream transition">Ganga (≤ 10 Bs)</button>
           <button type="button" data-drawer-filter="Joyitas" class="drawer-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-cream/10 text-cream border border-cream/20 hover:border-cream transition">Joyitas (≥ 60 Bs)</button>
+          <button type="button" data-drawer-filter="Premium" class="drawer-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-cream/10 text-cream border border-cream/20 hover:border-cream transition">Premium</button>
           <button type="button" data-drawer-filter="Pantalones" class="drawer-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-cream/10 text-cream border border-cream/20 hover:border-cream transition">Pantalones</button>
           <button type="button" data-drawer-filter="Faldas" class="drawer-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-cream/10 text-cream border border-cream/20 hover:border-cream transition">Faldas</button>
           <button type="button" data-drawer-filter="Poleras" class="drawer-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-cream/10 text-cream border border-cream/20 hover:border-cream transition">Poleras</button>
@@ -281,15 +334,12 @@
     </div>
   </aside>
 
-  <!-- HERO estilo Maison Rouge -->
+  <!-- HERO -->
   <section id="inicio" class="relative bg-wineDeep">
     <div class="grid grid-cols-1 lg:grid-cols-12 min-h-[78vh]">
-      <!-- Texto izquierda -->
       <div class="lg:col-span-5 flex flex-col justify-center px-6 sm:px-10 lg:px-14 py-14 lg:py-20 bg-wine relative reveal-on-scroll">
         <span class="text-[11px] uppercase tracking-[0.32em] text-cream/60 mb-4">Tablero Arya Store · Edición Diciembre</span>
-        <h1 class="font-editorial text-5xl sm:text-6xl lg:text-7xl font-semibold leading-[0.98] text-cream">
-          Arya Store
-        </h1>
+        <h1 class="font-editorial text-5xl sm:text-6xl lg:text-7xl font-semibold leading-[0.98] text-cream">Arya Store</h1>
         <p class="text-sm sm:text-base text-cream/75 max-w-md mt-5 leading-relaxed">
           Moda curada, ganga desde 10 Bs y joyitas desde 60 Bs. Catálogo sincronizado con Google Sheets y pedidos directos a WhatsApp con foto.
         </p>
@@ -297,17 +347,15 @@
           <a href="#catalogo" class="px-7 py-3 rounded-full bg-cream text-wineDeep text-sm font-semibold hover:bg-white transition">Explorar catálogo</a>
           <a href="#catalogos-web" class="px-7 py-3 rounded-full border border-cream/40 text-cream text-sm font-medium hover:bg-cream/10 transition">Cotizar catálogo web</a>
         </div>
-        <!-- Frase de la segunda imagen, integrada con estética editorial -->
         <p class="font-editorial text-xl sm:text-2xl italic text-cream/85 mt-10 max-w-md border-l border-cream/30 pl-4">
           “No te olvides.. el dinero va y vuelve, la ropa que te gusta se agota.”
         </p>
       </div>
-      <!-- Imagen derecha grande -->
       <div class="lg:col-span-7 relative min-h-[380px] overflow-hidden">
         <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1400&q=80"
              onerror="this.src='https://placehold.co/1200x1000/4A0D16/F3E9DC?text=Arya+Store'"
              alt="Estilo editorial Arya Store"
-             class="absolute inset-0 w-full h-full object-cover" />
+             class="absolute inset-0 w-full h-full object-cover transition duration-700 hover:scale-105" />
         <div class="absolute inset-0 bg-gradient-to-t from-wineDeep/80 via-wineDeep/10 to-transparent"></div>
         <div class="absolute bottom-6 left-6 right-6 flex items-end justify-between gap-4">
           <span class="text-[11px] uppercase tracking-[0.28em] text-cream/80">Colección Diciembre</span>
@@ -318,7 +366,7 @@
     <div class="hairline"></div>
   </section>
 
-  <!-- FILOSOFÍA / BLOQUE EDITORIAL (como la sección Philosophy de la foto) -->
+  <!-- FILOSOFÍA -->
   <section class="bg-wine py-14 sm:py-20">
     <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start reveal-on-scroll">
       <div class="lg:col-span-5">
@@ -338,14 +386,17 @@
     <div class="hairline mt-14"></div>
   </section>
 
-  <!-- CATÁLOGO (Google Sheets) -->
+  <!-- CATÁLOGO -->
   <section id="catalogo" class="bg-wineDeep py-14 sm:py-20">
     <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14">
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 reveal-on-scroll">
         <div>
           <p class="text-[11px] uppercase tracking-[0.3em] text-cream/55">Colecciones</p>
           <h2 class="font-editorial text-4xl sm:text-5xl font-semibold text-cream mt-2">Piezas que se quedan contigo</h2>
-          <p id="sheetSyncStatus" class="text-xs text-cream/60 mt-2">Sincronización Google Sheets: usando respaldo inicial (Santa Gloss).</p>
+          <p id="sheetSyncStatus" class="text-xs text-cream/60 mt-2">
+            <span id="syncDot" class="sync-dot"></span>
+            <span id="syncText">Sincronización Google Sheets: cargando...</span>
+          </p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <span id="resultsCount" class="text-xs text-cream/70 bg-cream/5 px-3.5 py-2 rounded-full border border-cream/15">Mostrando productos</span>
@@ -361,6 +412,7 @@
         <button type="button" data-filter="Todo" class="filter-pill px-4 py-2 rounded-full text-xs font-medium bg-cream text-wineDeep transition">Todo</button>
         <button type="button" data-filter="Ganga" class="filter-pill px-4 py-2 rounded-full text-xs font-medium bg-cream/10 text-cream border border-cream/20 hover:border-cream transition">Ganga (≤ 10 Bs)</button>
         <button type="button" data-filter="Joyitas" class="filter-pill px-4 py-2 rounded-full text-xs font-medium bg-cream/10 text-cream border border-cream/20 hover:border-cream transition">Joyitas (≥ 60 Bs)</button>
+        <button type="button" data-filter="Premium" class="filter-pill px-4 py-2 rounded-full text-xs font-medium bg-cream/10 text-cream border border-cream/20 hover:border-cream transition">Premium</button>
         <button type="button" data-filter="Pantalones" class="filter-pill px-4 py-2 rounded-full text-xs font-medium bg-cream/10 text-cream border border-cream/20 hover:border-cream transition">Pantalones</button>
         <button type="button" data-filter="Faldas" class="filter-pill px-4 py-2 rounded-full text-xs font-medium bg-cream/10 text-cream border border-cream/20 hover:border-cream transition">Faldas</button>
         <button type="button" data-filter="Poleras" class="filter-pill px-4 py-2 rounded-full text-xs font-medium bg-cream/10 text-cream border border-cream/20 hover:border-cream transition">Poleras</button>
@@ -381,7 +433,7 @@
     </div>
   </section>
 
-  <!-- CATÁLOGOS WEB (mockups de sitios web creados, no fotos de computadoras) -->
+  <!-- CATÁLOGOS WEB -->
   <section id="catalogos-web" class="bg-wine py-14 sm:py-20">
     <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14">
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal-on-scroll">
@@ -413,7 +465,7 @@
           <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=700&q=80"
                onerror="this.src='https://placehold.co/500x620/4A0D16/F3E9DC?text=Paqueteria+y+Pedidos'"
                alt="Entrega por paquetería y artículos a pedido"
-               class="w-full h-72 object-cover arch-frame" />
+               class="w-full h-72 object-cover arch-frame transition duration-700 hover:scale-105" />
         </div>
       </div>
       <div class="lg:col-span-7 space-y-4">
@@ -450,6 +502,57 @@
     </div>
   </footer>
 
+  <!-- MODAL GRANDE DE DETALLE DEL PRODUCTO -->
+  <div id="detailModalBackdrop" class="detail-modal-backdrop fixed inset-0 z-[70] bg-black/75 backdrop-blur-sm p-3 sm:p-6 flex items-center justify-center">
+    <div class="detail-modal-panel bg-wine border border-cream/20 rounded-3xl w-full max-w-5xl max-h-[92vh] overflow-y-auto shadow-2xl">
+      <div class="grid grid-cols-1 lg:grid-cols-2">
+        <!-- Imagen grande -->
+        <div class="relative bg-wineDeep min-h-[300px] lg:min-h-[560px] overflow-hidden">
+          <img id="detailImage" src="" alt="" class="detail-modal-image absolute inset-0 w-full h-full object-cover" />
+          <button id="closeDetailModalBtn" type="button" aria-label="Cerrar detalle"
+                  class="absolute top-4 right-4 z-10 p-2.5 rounded-full bg-wineDeep/80 text-cream border border-cream/25 hover:bg-cream hover:text-wineDeep transition">
+            ✕
+          </button>
+          <div id="detailSoldOutBadge" class="hidden absolute top-4 left-4 px-3 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-cream text-wineDeep">
+            Sold out
+          </div>
+        </div>
+        <!-- Información grande -->
+        <div class="p-6 sm:p-10 flex flex-col justify-between gap-6">
+          <div class="detail-modal-info space-y-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="detailCategory" class="px-3 py-1 rounded-full text-[11px] uppercase tracking-wider font-semibold bg-cream/10 text-cream border border-cream/20"></span>
+              <span id="detailTier" class="hidden px-3 py-1 rounded-full text-[11px] font-semibold"></span>
+            </div>
+            <h2 id="detailName" class="font-editorial text-3xl sm:text-5xl font-semibold text-cream leading-tight"></h2>
+            <p id="detailPrice" class="font-editorial text-3xl text-cream/95"></p>
+            <p id="detailDescription" class="text-sm sm:text-base text-cream/75 leading-relaxed"></p>
+            <div class="grid grid-cols-2 gap-3 pt-2">
+              <div class="bg-cream/5 border border-cream/15 rounded-2xl p-3.5">
+                <p class="text-[10px] uppercase tracking-[0.18em] text-cream/50 mb-1">Modalidad</p>
+                <p id="detailMode" class="text-sm font-medium text-cream"></p>
+              </div>
+              <div class="bg-cream/5 border border-cream/15 rounded-2xl p-3.5">
+                <p class="text-[10px] uppercase tracking-[0.18em] text-cream/50 mb-1">Estado</p>
+                <p id="detailStatus" class="text-sm font-medium text-cream"></p>
+              </div>
+            </div>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-3 pt-2">
+            <a id="detailWhatsAppBtn" href="#" target="_blank" rel="noopener noreferrer"
+               class="flex-1 text-center py-3.5 px-6 rounded-full bg-cream text-wineDeep text-sm font-semibold hover:bg-white transition">
+              Consultar por WhatsApp + foto
+            </a>
+            <button id="detailCopyImageBtn" type="button"
+                    class="py-3.5 px-6 rounded-full bg-cream/5 text-cream border border-cream/20 hover:border-cream text-sm font-medium transition">
+              Copiar enlace de foto
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- ADMIN MODAL -->
   <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4">
     <div class="bg-wine border border-cream/20 rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4">
@@ -471,6 +574,7 @@
             <option value="Vestidos">Vestidos</option>
             <option value="Chaquetas">Chaquetas</option>
             <option value="Accesorios varios">Accesorios varios</option>
+            <option value="Premium">Premium</option>
           </select>
         </div>
         <div class="grid grid-cols-2 gap-3">
@@ -484,6 +588,7 @@
           </select>
         </div>
         <input id="admImage" type="url" required placeholder="URL de la foto (https://...)" class="w-full px-3.5 py-2.5 rounded-xl bg-cream/5 border border-cream/20 text-cream placeholder-cream/40" />
+        <textarea id="admDescription" rows="2" placeholder="Descripción (opcional)" class="w-full px-3.5 py-2.5 rounded-xl bg-cream/5 border border-cream/20 text-cream placeholder-cream/40"></textarea>
         <button type="submit" class="w-full py-2.5 rounded-xl bg-cream text-wineDeep font-medium hover:bg-white transition">Guardar en catálogo</button>
       </form>
     </div>
@@ -491,17 +596,25 @@
 
   <script>
     const WHATSAPP_NUMBER = "59176705085";
+
+    // ============================================================
+    // PEGA AQUÍ TU ENLACE CSV PUBLICADO DE GOOGLE SHEETS
+    // Ejemplo: https://docs.google.com/spreadsheets/d/e/2PAC.../pub?output=csv
+    // ============================================================
     const SHEET_CSV_URL = "";
 
+    // Respaldo con la misma estructura de tu hoja:
+    // id | nombre | precio | categoria | modalidad | estado | imagen | descripcion
     const FALLBACK_ITEMS = [
       {
-        id: "santa-gloss-dic",
-        nombre: "Santa Gloss",
-        categoria: "Accesorios varios",
-        precio: 50,
-        modalidad: "A pedido · Paquetería",
+        id: "16",
+        nombre: "Set de Jade Facial",
+        precio: 45,
+        categoria: "Premium",
+        modalidad: "Paquetería",
         estado: "Disponible",
-        foto_url: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=800&q=80"
+        imagen: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=900&q=80",
+        descripcion: "Reduce hinchazón, mejora circulación, estimula colágeno y facilita absorción · 45 Bs"
       }
     ];
 
@@ -509,13 +622,13 @@
       id: item.id,
       name: item.nombre,
       category: item.categoria,
-      price: item.precio,
-      mode: item.modalidad,
+      price: Number(item.precio) || 0,
+      mode: item.modalidad || "Paquetería",
       soldOut: String(item.estado || "").toLowerCase().includes("sold") || String(item.estado || "").toLowerCase().includes("agot"),
-      image: item.foto_url || ""
+      image: item.imagen || "",
+      description: item.descripcion || ""
     }));
 
-    // Mockups de sitios web creados (NO fotos de computadoras)
     const CATALOG_EXAMPLES = [
       {
         title: "Restaurante",
@@ -546,6 +659,7 @@
     let activeFilter = "Todo";
     let showSoldOut = true;
     let products = [...defaultProducts];
+    let currentDetailProduct = null;
 
     const productsGrid = document.getElementById("productsGrid");
     const emptyState = document.getElementById("emptyState");
@@ -553,12 +667,17 @@
     const showSoldOutToggle = document.getElementById("showSoldOutToggle");
     const toastBanner = document.getElementById("toastBanner");
     const toastText = document.getElementById("toastText");
+    const syncDot = document.getElementById("syncDot");
+    const syncText = document.getElementById("syncText");
     let toastTimeout = null;
 
     function showToast(message) {
       if (!toastBanner || !toastText) return;
       toastText.textContent = message;
       toastBanner.classList.remove("hidden");
+      toastBanner.classList.remove("toast-enter");
+      void toastBanner.offsetWidth;
+      toastBanner.classList.add("toast-enter");
       if (toastTimeout) clearTimeout(toastTimeout);
       toastTimeout = setTimeout(() => toastBanner.classList.add("hidden"), 2800);
     }
@@ -596,81 +715,126 @@
       }).join("");
     }
 
+    // Parser CSV robusto que respeta comas dentro de comillas y saltos
     function parseCSV(text) {
-      const lines = String(text || "").trim().split(/\r?\n/).filter(Boolean);
-      if (lines.length < 2) return [];
-      const headers = lines[0].split(",").map((h) => h.trim().toLowerCase().replace(/^"|"$/g, ""));
-      return lines.slice(1).map((line, idx) => {
-        const cols = [];
-        let cur = "";
-        let inQuotes = false;
-        for (let i = 0; i < line.length; i++) {
-          const ch = line[i];
-          if (ch === '"') inQuotes = !inQuotes;
-          else if (ch === "," && !inQuotes) { cols.push(cur.trim()); cur = ""; }
-          else cur += ch;
+      const rows = [];
+      let curRow = [];
+      let curVal = "";
+      let inQuotes = false;
+
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        const next = text[i + 1];
+
+        if (ch === '"') {
+          if (inQuotes && next === '"') {
+            curVal += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (ch === "," && !inQuotes) {
+          curRow.push(curVal.trim());
+          curVal = "";
+        } else if ((ch === "\n" || ch === "\r") && !inQuotes) {
+          if (ch === "\r" && next === "\n") i++;
+          curRow.push(curVal.trim());
+          if (curRow.some((c) => c !== "")) rows.push(curRow);
+          curRow = [];
+          curVal = "";
+        } else {
+          curVal += ch;
         }
-        cols.push(cur.trim());
+      }
+      if (curVal !== "" || curRow.length > 0) {
+        curRow.push(curVal.trim());
+        if (curRow.some((c) => c !== "")) rows.push(curRow);
+      }
+
+      if (rows.length < 2) return [];
+      const headers = rows[0].map((h) => h.toLowerCase().replace(/^\ufeff/, "").replace(/^"|"$/g, "").trim());
+
+      return rows.slice(1).map((cols, idx) => {
         const row = {};
-        headers.forEach((h, i) => row[h] = (cols[i] || "").replace(/^"|"$/g, ""));
-        const priceNum = Number(String(row.precio || row.price || "0").replace(/[^\d.]/g, "")) || 0;
-        const estadoRaw = String(row.estado || row.status || "").toLowerCase();
-        return {
-          id: row.id || `sheet-${idx + 1}`,
-          name: row.nombre || row.name || "Artículo sin nombre",
-          category: row.categoria || row.category || "Accesorios varios",
-          price: priceNum,
-          mode: row.modalidad || row.mode || "Paquetería",
-          soldOut: estadoRaw.includes("sold") || estadoRaw.includes("agot"),
-          image: row.foto_url || row.image || ""
-        };
-      });
+        headers.forEach((h, i) => {
+          row[h] = (cols[i] || "").replace(/^"|"$/g, "").trim();
+        });
+        return row;
+      }).filter((row) => (row.nombre || row.name || row.id));
     }
 
     async function loadGoogleSheetsCatalog() {
-      const statusEl = document.getElementById("sheetSyncStatus");
+      if (!syncText || !syncDot) return;
+
       if (!SHEET_CSV_URL) {
         products = [...defaultProducts];
-        if (statusEl) statusEl.textContent = "Google Sheets: sin URL configurada (mostrando respaldo Santa Gloss).";
+        syncDot.classList.add("offline");
+        syncText.textContent = "Google Sheets: sin URL configurada (mostrando respaldo local).";
         renderProducts();
         return;
       }
-      if (statusEl) statusEl.textContent = "Sincronizando con Google Sheets...";
+
+      syncDot.classList.remove("offline");
+      syncText.textContent = "Sincronizando con Google Sheets...";
+
       try {
         const sep = SHEET_CSV_URL.includes("?") ? "&" : "?";
         const res = await fetch(`${SHEET_CSV_URL}${sep}t=${Date.now()}`);
         const csv = await res.text();
-        const parsed = parseCSV(csv);
-        if (parsed.length > 0) {
-          products = parsed;
-          if (statusEl) statusEl.textContent = `Google Sheets sincronizado (${parsed.length} artículos).`;
+        const rows = parseCSV(csv);
+
+        if (rows.length > 0) {
+          products = rows.map((row, idx) => {
+            const priceNum = Number(String(row.precio || row.price || "0").replace(/[^\d.]/g, "")) || 0;
+            const estadoRaw = String(row.estado || row.status || "").toLowerCase();
+            return {
+              id: row.id || `sheet-${idx + 1}`,
+              name: row.nombre || row.name || "Artículo sin nombre",
+              category: row.categoria || row.category || "Accesorios varios",
+              price: priceNum,
+              mode: row.modalidad || row.mode || "Paquetería",
+              soldOut: estadoRaw.includes("sold") || estadoRaw.includes("agot"),
+              image: row.imagen || row.foto_url || row.image || "",
+              description: row.descripcion || row.description || ""
+            };
+          });
+          syncDot.classList.remove("offline");
+          syncText.textContent = `Google Sheets sincronizado (${products.length} artículos).`;
         } else {
           products = [...defaultProducts];
-          if (statusEl) statusEl.textContent = "Google Sheets vacío: mostrando respaldo Santa Gloss.";
+          syncDot.classList.add("offline");
+          syncText.textContent = "Google Sheets vacío: mostrando respaldo local.";
         }
       } catch (_) {
         products = [...defaultProducts];
-        if (statusEl) statusEl.textContent = "No se pudo leer Google Sheets: mostrando respaldo Santa Gloss.";
+        syncDot.classList.add("offline");
+        syncText.textContent = "No se pudo leer Google Sheets: mostrando respaldo local.";
       }
+
       renderProducts();
     }
 
     function getPriceTierTag(price) {
       const num = Number(price) || 0;
-      if (num <= 10) return { label: "Ganga (≤ 10 Bs)", cls: "bg-emerald-900/60 text-emerald-100" };
-      if (num >= 60) return { label: "Joyita (≥ 60 Bs)", cls: "bg-amber-900/60 text-amber-100" };
+      if (num <= 10) return { label: "Ganga (≤ 10 Bs)", cls: "bg-emerald-900/70 text-emerald-100" };
+      if (num >= 60) return { label: "Joyita (≥ 60 Bs)", cls: "bg-amber-900/70 text-amber-100" };
       return null;
     }
 
     function matchesFilter(product, filter) {
       const price = Number(product.price) || 0;
+      const cat = String(product.category || "").toLowerCase();
       switch (filter) {
         case "Todo": return true;
         case "Ganga": return price <= 10;
         case "Joyitas": return price >= 60;
         case "A pedido":
-        case "Paquetería": return product.mode === filter;
-        default: return product.category === filter;
+        case "Paquetería":
+          return product.mode === filter;
+        case "Premium":
+          return cat.includes("premium");
+        default:
+          return cat === filter.toLowerCase();
       }
     }
 
@@ -681,8 +845,9 @@
         `• Categoría: ${product.category}`,
         `• Precio: ${product.price} Bs`,
         `• Modalidad: ${product.mode}`,
+        product.description ? `• Descripción: ${product.description}` : null,
         `• Foto: ${product.image}`
-      ].join("\n");
+      ].filter(Boolean).join("\n");
       return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
     }
 
@@ -701,6 +866,92 @@
       });
     }
 
+    // ====== MODAL GRANDE DE DETALLE ======
+    const detailBackdrop = document.getElementById("detailModalBackdrop");
+    const detailImage = document.getElementById("detailImage");
+    const detailCategory = document.getElementById("detailCategory");
+    const detailTier = document.getElementById("detailTier");
+    const detailName = document.getElementById("detailName");
+    const detailPrice = document.getElementById("detailPrice");
+    const detailDescription = document.getElementById("detailDescription");
+    const detailMode = document.getElementById("detailMode");
+    const detailStatus = document.getElementById("detailStatus");
+    const detailSoldOutBadge = document.getElementById("detailSoldOutBadge");
+    const detailWhatsAppBtn = document.getElementById("detailWhatsAppBtn");
+    const detailCopyImageBtn = document.getElementById("detailCopyImageBtn");
+
+    function openDetailModal(product) {
+      if (!product || !detailBackdrop) return;
+      currentDetailProduct = product;
+
+      const fallbackImg = `https://placehold.co/900x1100/4A0D16/F3E9DC?text=${encodeURIComponent(product.category || "Arya Store")}`;
+      detailImage.src = product.image || fallbackImg;
+      detailImage.alt = product.name;
+      detailImage.onerror = () => { detailImage.src = fallbackImg; };
+
+      detailCategory.textContent = product.category || "Sin categoría";
+      detailName.textContent = product.name || "Artículo";
+      detailPrice.textContent = `${product.price} Bs`;
+      detailDescription.textContent = product.description || "Consulta disponibilidad y detalles por WhatsApp.";
+      detailMode.textContent = product.mode || "Paquetería";
+      detailStatus.textContent = product.soldOut ? "Sold out" : "Disponible";
+
+      detailSoldOutBadge.classList.toggle("hidden", !product.soldOut);
+
+      const tier = getPriceTierTag(product.price);
+      if (tier) {
+        detailTier.textContent = tier.label;
+        detailTier.className = `px-3 py-1 rounded-full text-[11px] font-semibold ${tier.cls}`;
+        detailTier.classList.remove("hidden");
+      } else {
+        detailTier.classList.add("hidden");
+      }
+
+      detailWhatsAppBtn.href = buildWhatsAppUrl(product);
+
+      detailBackdrop.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeDetailModal() {
+      if (!detailBackdrop) return;
+      detailBackdrop.classList.remove("open");
+      document.body.style.overflow = "";
+      currentDetailProduct = null;
+    }
+
+    document.getElementById("closeDetailModalBtn")?.addEventListener("click", closeDetailModal);
+    detailBackdrop?.addEventListener("click", (e) => {
+      if (e.target === detailBackdrop) closeDetailModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeDetailModal();
+        closeDrawer();
+      }
+    });
+
+    detailCopyImageBtn?.addEventListener("click", async () => {
+      if (!currentDetailProduct) return;
+      const url = currentDetailProduct.image || "";
+      if (!url) {
+        showToast("Este artículo no tiene enlace de foto.");
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+        showToast("Enlace de la foto copiado.");
+      } catch (_) {
+        const tempInput = document.createElement("textarea");
+        tempInput.value = url;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempInput);
+        showToast("Enlace de la foto copiado.");
+      }
+    });
+
     function renderProducts() {
       const filtered = products.filter((p) => {
         if (!showSoldOut && p.soldOut) return false;
@@ -708,19 +959,22 @@
       });
       updateFilterButtonsUI();
       resultsCount.textContent = `Mostrando ${filtered.length} ${filtered.length === 1 ? "artículo" : "artículos"}`;
+
       if (filtered.length === 0) {
         productsGrid.innerHTML = "";
         emptyState.classList.remove("hidden");
         return;
       }
       emptyState.classList.add("hidden");
-      productsGrid.innerHTML = filtered.map((p) => {
+
+      productsGrid.innerHTML = filtered.map((p, index) => {
         const tier = getPriceTierTag(p.price);
         const waUrl = buildWhatsAppUrl(p);
-        const fallbackImg = `https://placehold.co/600x750/4A0D16/F3E9DC?text=${encodeURIComponent(p.category)}`;
+        const fallbackImg = `https://placehold.co/600x750/4A0D16/F3E9DC?text=${encodeURIComponent(p.category || "Arya")}`;
         const imgSrc = p.image || fallbackImg;
         return `
-          <article class="product-card min-w-0 h-full bg-wine rounded-3xl overflow-hidden border border-cream/10 flex flex-col">
+          <article data-product-id="${p.id}" class="product-card min-w-0 h-full bg-wine rounded-3xl overflow-hidden border border-cream/10 flex flex-col"
+                   style="animation: fadeUp 0.6s cubic-bezier(0.22,1,0.36,1) both; animation-delay: ${Math.min(index * 0.06, 0.45)}s;">
             <div class="relative aspect-[4/5] w-full bg-wineDeep overflow-hidden shrink-0">
               <img src="${imgSrc}" onerror="this.src='${fallbackImg}'" alt="${p.name}" class="w-full h-full object-cover ${p.soldOut ? "opacity-50 grayscale-[35%]" : ""}" />
               <div class="absolute top-3 left-3 right-3 flex items-start justify-between gap-2">
@@ -740,32 +994,26 @@
                 <p class="text-xs text-cream/55 mt-1.5 truncate">Modalidad: <strong class="font-medium text-cream/80">${p.mode}</strong></p>
               </div>
               <div class="flex items-center gap-2 pt-2 border-t border-cream/10">
-                <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2.5 px-4 rounded-xl bg-cream text-wineDeep text-xs sm:text-sm font-semibold hover:bg-white transition whitespace-nowrap">Consultar + foto</a>
-                <button type="button" data-share-id="${p.id}" class="share-product-btn py-2.5 px-3.5 rounded-xl bg-cream/5 text-cream border border-cream/20 hover:border-cream text-xs font-medium transition shrink-0 whitespace-nowrap" title="Compartir enlace de foto">Enlace</button>
+                <button type="button" class="open-detail-btn flex-1 text-center py-2.5 px-4 rounded-xl bg-cream text-wineDeep text-xs sm:text-sm font-semibold hover:bg-white transition whitespace-nowrap">
+                  Ver detalle
+                </button>
+                <a href="${waUrl}" target="_blank" rel="noopener noreferrer"
+                   class="card-cta py-2.5 px-3.5 rounded-xl bg-cream/5 text-cream border border-cream/20 hover:border-cream text-xs font-medium transition shrink-0 whitespace-nowrap">
+                  Consultar
+                </a>
               </div>
             </div>
           </article>
         `;
       }).join("");
 
-      document.querySelectorAll(".share-product-btn").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          const item = products.find((p) => String(p.id) === String(btn.dataset.shareId));
-          if (!item) return;
-          const message = decodeURIComponent(buildWhatsAppUrl(item).split("text=")[1] || "");
-          if (navigator.share) {
-            try {
-              await navigator.share({ title: item.name, text: message, url: item.image });
-              return;
-            } catch (_) {}
-          }
-          const tempInput = document.createElement("textarea");
-          tempInput.value = item.image;
-          document.body.appendChild(tempInput);
-          tempInput.select();
-          document.execCommand("copy");
-          document.body.removeChild(tempInput);
-          showToast("Enlace de la foto copiado.");
+      // Eventos: abrir modal al hacer clic en la tarjeta o botón "Ver detalle"
+      productsGrid.querySelectorAll(".product-card").forEach((card) => {
+        card.addEventListener("click", (e) => {
+          if (e.target.closest("a")) return; // permitir enlace WhatsApp directo
+          const id = card.dataset.productId;
+          const item = products.find((p) => String(p.id) === String(id));
+          if (item) openDetailModal(item);
         });
       });
     }
@@ -837,7 +1085,8 @@
         category: document.getElementById("admCategory").value,
         mode: document.getElementById("admMode").value,
         soldOut: document.getElementById("admSoldOut").value === "true",
-        image: document.getElementById("admImage").value.trim()
+        image: document.getElementById("admImage").value.trim(),
+        description: document.getElementById("admDescription").value.trim()
       };
       products = [newItem, ...products];
       renderProducts();
