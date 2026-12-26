@@ -102,7 +102,6 @@
       transform: translateX(4px);
     }
 
-    /* Drawer lateral */
     .drawer-backdrop {
       opacity: 0;
       pointer-events: none;
@@ -120,7 +119,6 @@
       transform: translateX(0);
     }
 
-    /* Modal grande de detalle */
     .detail-modal-backdrop {
       opacity: 0;
       pointer-events: none;
@@ -153,18 +151,15 @@
     .detail-modal-info > *:nth-child(5) { animation-delay: 0.25s; }
     .detail-modal-info > *:nth-child(6) { animation-delay: 0.3s; }
 
-    /* Línea fina editorial */
     .hairline {
       height: 1px;
       background: rgba(243, 233, 220, 0.2);
     }
 
-    /* Toast */
     .toast-enter {
       animation: slideDown 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
-    /* Mockups de sitios web creados */
     .web-mockup {
       background: linear-gradient(160deg, #3A0A12 0%, #24060A 100%);
       border: 1px solid rgba(243, 233, 220, 0.14);
@@ -221,7 +216,6 @@
       height: 44px; border-radius: 8px; background: rgba(243, 233, 220, 0.12);
     }
 
-    /* Scrollbar personalizada */
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: #2E070D; }
     ::-webkit-scrollbar-thumb { background: rgba(243, 233, 220, 0.22); border-radius: 9999px; }
@@ -502,11 +496,10 @@
     </div>
   </footer>
 
-  <!-- MODAL GRANDE DE DETALLE DEL PRODUCTO -->
+  <!-- MODAL GRANDE DE DETALLE -->
   <div id="detailModalBackdrop" class="detail-modal-backdrop fixed inset-0 z-[70] bg-black/75 backdrop-blur-sm p-3 sm:p-6 flex items-center justify-center">
     <div class="detail-modal-panel bg-wine border border-cream/20 rounded-3xl w-full max-w-5xl max-h-[92vh] overflow-y-auto shadow-2xl">
       <div class="grid grid-cols-1 lg:grid-cols-2">
-        <!-- Imagen grande -->
         <div class="relative bg-wineDeep min-h-[300px] lg:min-h-[560px] overflow-hidden">
           <img id="detailImage" src="" alt="" class="detail-modal-image absolute inset-0 w-full h-full object-cover" />
           <button id="closeDetailModalBtn" type="button" aria-label="Cerrar detalle"
@@ -517,7 +510,6 @@
             Sold out
           </div>
         </div>
-        <!-- Información grande -->
         <div class="p-6 sm:p-10 flex flex-col justify-between gap-6">
           <div class="detail-modal-info space-y-4">
             <div class="flex flex-wrap items-center gap-2">
@@ -599,12 +591,9 @@
 
     // ============================================================
     // PEGA AQUÍ TU ENLACE CSV PUBLICADO DE GOOGLE SHEETS
-    // Ejemplo: https://docs.google.com/spreadsheets/d/e/2PAC.../pub?output=csv
     // ============================================================
     const SHEET_CSV_URL = "";
 
-    // Respaldo con la misma estructura de tu hoja:
-    // id | nombre | precio | categoria | modalidad | estado | imagen | descripcion
     const FALLBACK_ITEMS = [
       {
         id: "16",
@@ -613,10 +602,42 @@
         categoria: "Premium",
         modalidad: "Paquetería",
         estado: "Disponible",
-        imagen: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=900&q=80",
+        imagen: "https://github.com/ariahidalgo/tienda/blob/206fb244822073b0a240e4f611a1e3708725fd5e/Tienda/jade.jpeg?raw=true",
         descripcion: "Reduce hinchazón, mejora circulación, estimula colágeno y facilita absorción · 45 Bs"
       }
     ];
+
+    // Limpia y normaliza la URL de imagen que viene desde Google Sheets
+    function cleanImageUrl(raw) {
+      let url = String(raw || "").trim();
+      url = url.replace(/^"|"$/g, "").trim();
+
+      const hyperlinkMatch = url.match(/=HYPERLINK\(\s*"([^"]+)"/i);
+      if (hyperlinkMatch) url = hyperlinkMatch[1].trim();
+
+      // GitHub blob (+ ?raw=true opcional) → raw.githubusercontent.com
+      if (url.includes("github.com") && url.includes("/blob/")) {
+        url = url
+          .replace("github.com", "raw.githubusercontent.com")
+          .replace("/blob/", "/")
+          .replace(/\?raw=true.*$/i, "")
+          .replace(/\?.*$/i, "");
+      }
+
+      // Google Drive → vista directa
+      const driveMatch = url.match(/drive\.google\.com\/file\/d\/([^/]+)/);
+      if (driveMatch) {
+        url = `https://drive.google.com/uc?export=view&id=${driveMatch[1]}`;
+      }
+      if (url.includes("drive.google.com/open?id=")) {
+        const id = url.split("id=")[1].split("&")[0];
+        url = `https://drive.google.com/uc?export=view&id=${id}`;
+      }
+
+      if (url.includes("docs.google.com")) return "";
+
+      return url;
+    }
 
     const defaultProducts = FALLBACK_ITEMS.map((item) => ({
       id: item.id,
@@ -625,7 +646,7 @@
       price: Number(item.precio) || 0,
       mode: item.modalidad || "Paquetería",
       soldOut: String(item.estado || "").toLowerCase().includes("sold") || String(item.estado || "").toLowerCase().includes("agot"),
-      image: item.imagen || "",
+      image: cleanImageUrl(item.imagen || ""),
       description: item.descripcion || ""
     }));
 
@@ -695,7 +716,7 @@
               <span class="url-pill"></span>
             </div>
             <div class="mockup-hero">
-              <img src="${item.photo}" onerror="this.src='https://placehold.co/700x420/4A0D16/F3E9DC?text=${encodeURIComponent(item.title)}'" alt="Sitio web de ${item.title}" />
+              <img src="${item.photo}" onerror="this.onerror=null; this.src='https://placehold.co/700x420/4A0D16/F3E9DC?text=${encodeURIComponent(item.title)}';" alt="Sitio web de ${item.title}" />
               <span class="mockup-title">${item.title}</span>
             </div>
             <div class="mockup-body">
@@ -715,7 +736,7 @@
       }).join("");
     }
 
-    // Parser CSV robusto que respeta comas dentro de comillas y saltos
+    // Parser CSV robusto
     function parseCSV(text) {
       const rows = [];
       let curRow = [];
@@ -794,7 +815,7 @@
               price: priceNum,
               mode: row.modalidad || row.mode || "Paquetería",
               soldOut: estadoRaw.includes("sold") || estadoRaw.includes("agot"),
-              image: row.imagen || row.foto_url || row.image || "",
+              image: cleanImageUrl(row.imagen || row.foto_url || row.image || ""),
               description: row.descripcion || row.description || ""
             };
           });
@@ -885,9 +906,12 @@
       currentDetailProduct = product;
 
       const fallbackImg = `https://placehold.co/900x1100/4A0D16/F3E9DC?text=${encodeURIComponent(product.category || "Arya Store")}`;
+      detailImage.onerror = () => {
+        detailImage.onerror = null;
+        detailImage.src = fallbackImg;
+      };
       detailImage.src = product.image || fallbackImg;
       detailImage.alt = product.name;
-      detailImage.onerror = () => { detailImage.src = fallbackImg; };
 
       detailCategory.textContent = product.category || "Sin categoría";
       detailName.textContent = product.name || "Artículo";
@@ -976,7 +1000,7 @@
           <article data-product-id="${p.id}" class="product-card min-w-0 h-full bg-wine rounded-3xl overflow-hidden border border-cream/10 flex flex-col"
                    style="animation: fadeUp 0.6s cubic-bezier(0.22,1,0.36,1) both; animation-delay: ${Math.min(index * 0.06, 0.45)}s;">
             <div class="relative aspect-[4/5] w-full bg-wineDeep overflow-hidden shrink-0">
-              <img src="${imgSrc}" onerror="this.src='${fallbackImg}'" alt="${p.name}" class="w-full h-full object-cover ${p.soldOut ? "opacity-50 grayscale-[35%]" : ""}" />
+              <img src="${imgSrc}" onerror="this.onerror=null; this.src='${fallbackImg}';" alt="${p.name}" class="w-full h-full object-cover ${p.soldOut ? "opacity-50 grayscale-[35%]" : ""}" />
               <div class="absolute top-3 left-3 right-3 flex items-start justify-between gap-2">
                 <div class="flex flex-wrap gap-1.5 min-w-0">
                   <span class="px-2.5 py-1 rounded-full text-[10px] uppercase tracking-wider font-semibold bg-wineDeep/80 text-cream backdrop-blur-sm truncate">${p.category}</span>
@@ -1007,10 +1031,9 @@
         `;
       }).join("");
 
-      // Eventos: abrir modal al hacer clic en la tarjeta o botón "Ver detalle"
       productsGrid.querySelectorAll(".product-card").forEach((card) => {
         card.addEventListener("click", (e) => {
-          if (e.target.closest("a")) return; // permitir enlace WhatsApp directo
+          if (e.target.closest("a")) return;
           const id = card.dataset.productId;
           const item = products.find((p) => String(p.id) === String(id));
           if (item) openDetailModal(item);
@@ -1085,7 +1108,7 @@
         category: document.getElementById("admCategory").value,
         mode: document.getElementById("admMode").value,
         soldOut: document.getElementById("admSoldOut").value === "true",
-        image: document.getElementById("admImage").value.trim(),
+        image: cleanImageUrl(document.getElementById("admImage").value.trim()),
         description: document.getElementById("admDescription").value.trim()
       };
       products = [newItem, ...products];
