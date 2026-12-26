@@ -19,7 +19,11 @@
             mauveDark: "#7C435E",
             plum: "#472536",
             ink: "#2E1C25",
-            roseSoft: "#E9C4D0"
+            roseSoft: "#E9C4D0",
+            wine: "#4A0D16",
+            wineDeep: "#2E070D",
+            wineSoft: "#6E1B28",
+            cream: "#F3E9DC"
           },
           fontFamily: {
             serif: ["'Cormorant Garamond'", "Georgia", "serif"],
@@ -31,8 +35,8 @@
   </script>
   <style>
     body {
-      background-color: #fbf0f2;
-      color: #2e1c25;
+      background-color: #2E070D;
+      color: #F3E9DC;
       font-family: "Inter", system-ui, sans-serif;
       overflow-x: hidden;
     }
@@ -67,7 +71,7 @@
     }
     .product-card:hover {
       transform: translateY(-6px) scale(1.015);
-      box-shadow: 0 20px 38px -12px rgba(71, 37, 54, 0.18);
+      box-shadow: 0 20px 38px -12px rgba(0, 0, 0, 0.55);
     }
     .product-card img {
       transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
@@ -91,13 +95,6 @@
     .drawer-panel.open {
       transform: translateX(0);
     }
-    .plush-pink-card {
-      background:
-        radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.35), transparent 45%),
-        radial-gradient(circle at 80% 75%, rgba(245, 220, 226, 0.45), transparent 50%),
-        linear-gradient(155deg, #f8dce3 0%, #efc4d1 55%, #e3adc0 100%);
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.65);
-    }
     .wave-divider {
       display: block;
       width: 100%;
@@ -108,308 +105,344 @@
         height: 76px;
       }
     }
-    /* Estilo tarjeta frase rosa (segunda imagen) */
-    .quote-card {
-      background: #F7D4DC;
-      border-radius: 2rem;
-      box-shadow: 0 18px 40px -12px rgba(71, 37, 54, 0.22);
+    /* Línea fina editorial */
+    .hairline {
+      height: 1px;
+      background: rgba(243, 233, 220, 0.22);
     }
-    .quote-card-inner {
-      background: rgba(255, 255, 255, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.6);
+    /* Mockups de sitios web creados (sin fotos de computadoras) */
+    .web-mockup {
+      background: linear-gradient(160deg, #3A0A12 0%, #24060A 100%);
+      border: 1px solid rgba(243, 233, 220, 0.14);
       border-radius: 1.25rem;
+      overflow: hidden;
+      box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.7);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
+    }
+    .web-mockup:hover {
+      transform: translateY(-6px);
+      border-color: rgba(243, 233, 220, 0.35);
+    }
+    .web-mockup .browser-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid rgba(243, 233, 220, 0.12);
+    }
+    .web-mockup .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background: rgba(243, 233, 220, 0.35);
+    }
+    .web-mockup .url-pill {
+      flex: 1;
+      height: 16px;
+      border-radius: 9999px;
+      background: rgba(243, 233, 220, 0.1);
+      margin-left: 8px;
+    }
+    .mockup-hero {
+      position: relative;
+      height: 150px;
+      overflow: hidden;
+    }
+    .mockup-hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.85;
+    }
+    .mockup-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(46, 7, 13, 0.15) 0%, rgba(46, 7, 13, 0.85) 100%);
+    }
+    .mockup-title {
+      position: absolute;
+      left: 14px;
+      bottom: 12px;
+      z-index: 2;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.45rem;
+      line-height: 1.1;
+      color: #F3E9DC;
+    }
+    .mockup-body {
+      padding: 12px 14px 14px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .mockup-thumb {
+      height: 44px;
+      border-radius: 8px;
+      background: rgba(243, 233, 220, 0.12);
     }
   </style>
 </head>
-<body class="bg-blush text-ink selection:bg-mauve selection:text-white">
-  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-plum text-white px-4 py-3 rounded-2xl shadow-xl border border-mauve/50 text-xs sm:text-sm">
+<body class="bg-wineDeep text-cream selection:bg-cream selection:text-wineDeep">
+
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-cream text-wineDeep px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm">
     <span id="toastText"></span>
   </div>
 
-  <div class="bg-mauve text-white text-center py-2 px-4 text-xs sm:text-sm tracking-wide">
+  <!-- Barra superior -->
+  <div class="bg-wine text-cream/90 text-center py-2 px-4 text-xs sm:text-sm tracking-wide border-b border-cream/10">
     <span>Envíos por paquetería y artículos a pedido · Consultas directas al </span>
     <a href="https://wa.me/59176705085?text=Hola%2C%20me%20interesa%20conocer%20el%20cat%C3%A1logo%20actual%20de%20Arya%20Store."
        target="_blank" rel="noopener noreferrer"
-       class="underline font-semibold hover:text-blushDeep transition">
-      +591 76705085
-    </a>
+       class="underline font-semibold hover:text-white transition">+591 76705085</a>
   </div>
 
-  <header class="sticky top-0 z-30 bg-blush/95 backdrop-blur-md border-b border-blushDeep">
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-wineDeep/95 backdrop-blur-md border-b border-cream/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3">
         <button id="openDrawerBtn" type="button" aria-label="Abrir menú lateral"
-                class="p-2.5 rounded-full bg-white text-plum border border-blushDeep hover:bg-mauve hover:text-white transition shadow-sm">
+                class="p-2.5 rounded-full bg-cream/10 text-cream border border-cream/20 hover:bg-cream hover:text-wineDeep transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h11" />
           </svg>
         </button>
         <button id="secretLogoTrigger" type="button" title="Arya Store"
-                class="arya-logo-circle w-11 h-11 sm:w-12 sm:h-12 border-2 border-mauve/40 shadow-sm shrink-0 focus:outline-none">
+                class="arya-logo-circle w-11 h-11 sm:w-12 sm:h-12 border border-cream/30 shrink-0 focus:outline-none">
           <svg viewBox="0 0 120 120" class="w-full h-full" role="img" aria-label="Logo circular Arya Store">
             <circle cx="60" cy="60" r="60" fill="#FFFDFB" />
             <path d="M47 28 L44 18 L53 23 L60 15 L67 23 L76 18 L73 28 Z" fill="#F8E7B8" stroke="#C59B5F" stroke-width="1.6" stroke-linejoin="round" />
-            <circle cx="44" cy="17" r="1.8" fill="#C59B5F" />
-            <circle cx="60" cy="14" r="2" fill="#C59B5F" />
-            <circle cx="76" cy="17" r="1.8" fill="#C59B5F" />
-            <path d="M36 68 Q45 43 53 31 Q58 46 61 68" fill="none" stroke="#F2A39B" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M26 63 Q31 69 38 64" fill="none" stroke="#F7C5A8" stroke-width="3.2" stroke-linecap="round" />
-            <path d="M46 42 V46 M43 48 Q47 46 51 48 L52 57 H42 Z" fill="#FFF9EB" stroke="#7A869A" stroke-width="1.2" stroke-linejoin="round" />
             <text x="61" y="66" text-anchor="middle" fill="#F2A39B" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-weight="700" font-size="25">Arya</text>
-            <text x="60" y="92" text-anchor="middle" fill="#7D8B9E" font-family="'Cormorant Garamond', Georgia, serif" font-weight="700" font-size="23" letter-spacing="0.5">St<tspan fill="#F4A88E">o</tspan>re</text>
+            <text x="60" y="92" text-anchor="middle" fill="#7D8B9E" font-family="'Cormorant Garamond', Georgia, serif" font-weight="700" font-size="23">St<tspan fill="#F4A88E">o</tspan>re</text>
           </svg>
         </button>
         <a href="#inicio" class="flex flex-col leading-none">
-          <span class="font-editorial text-2xl sm:text-3xl font-bold tracking-tight text-plum">Arya Store</span>
-          <span class="text-[10px] sm:text-xs uppercase tracking-[0.18em] text-mauve">Ganga · Joyitas · Moda · Accesorios</span>
+          <span class="font-editorial text-2xl sm:text-3xl font-bold tracking-tight text-cream">Arya Store</span>
+          <span class="text-[10px] sm:text-xs uppercase tracking-[0.18em] text-cream/60">Ganga · Joyitas · Moda · Accesorios</span>
         </a>
       </div>
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-plum">
-        <a href="#catalogo" class="hover:text-mauve transition">Catálogo</a>
-        <a href="#catalogos-web" class="hover:text-mauve transition">Catálogos Web</a>
-        <a href="#modalidades" class="hover:text-mauve transition">Envíos</a>
+      <nav class="hidden md:flex items-center gap-7 text-xs uppercase tracking-[0.18em] text-cream/80">
+        <a href="#catalogo" class="hover:text-white transition">Catálogo</a>
+        <a href="#catalogos-web" class="hover:text-white transition">Catálogos Web</a>
+        <a href="#modalidades" class="hover:text-white transition">Envíos</a>
       </nav>
       <div class="flex items-center gap-2">
         <a href="https://wa.me/59176705085?text=Hola%2C%20me%20interesa%20ver%20los%20art%C3%ADculos%20de%20Arya%20Store."
            target="_blank" rel="noopener noreferrer"
-           class="px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium bg-mauve text-white hover:bg-mauveDark transition shadow-sm">
+           class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-cream text-wineDeep hover:bg-white transition">
           WhatsApp
         </a>
       </div>
     </div>
   </header>
 
-  <div id="drawerBackdrop" class="drawer-backdrop fixed inset-0 z-40 bg-plum/45 backdrop-blur-xs"></div>
-  <aside id="pinterestDrawer" aria-label="Menú deslizable tipo Pinterest"
-         class="drawer-panel fixed top-0 left-0 z-50 h-full w-[88vw] max-w-md bg-blush border-r border-blushDeep shadow-2xl overflow-y-auto">
+  <!-- Drawer -->
+  <div id="drawerBackdrop" class="drawer-backdrop fixed inset-0 z-40 bg-black/60"></div>
+  <aside id="pinterestDrawer" aria-label="Menú lateral"
+         class="drawer-panel fixed top-0 left-0 z-50 h-full w-[88vw] max-w-md bg-wine border-r border-cream/15 shadow-2xl overflow-y-auto">
     <div class="p-5 sm:p-6 space-y-6">
-      <div class="flex items-center justify-between border-b border-blushDeep pb-4">
-        <div class="flex items-center gap-3">
-          <div class="arya-logo-circle w-12 h-12 border-2 border-mauve/40 shadow-xs shrink-0">
-            <svg viewBox="0 0 120 120" class="w-full h-full" role="img" aria-label="Logo Arya Store">
-              <circle cx="60" cy="60" r="60" fill="#FFFDFB" />
-              <path d="M47 28 L44 18 L53 23 L60 15 L67 23 L76 18 L73 28 Z" fill="#F8E7B8" stroke="#C59B5F" stroke-width="1.6" stroke-linejoin="round" />
-              <text x="60" y="66" text-anchor="middle" fill="#F2A39B" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-weight="700" font-size="25">Arya</text>
-              <text x="60" y="92" text-anchor="middle" fill="#7D8B9E" font-family="'Cormorant Garamond', Georgia, serif" font-weight="700" font-size="23">St<tspan fill="#F4A88E">o</tspan>re</text>
-            </svg>
-          </div>
-          <div>
-            <p class="text-[11px] uppercase tracking-[0.2em] text-mauve font-semibold">Tablero Visual</p>
-            <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-plum">Arya Store</h2>
-          </div>
+      <div class="flex items-center justify-between border-b border-cream/15 pb-4">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.2em] text-cream/60 font-semibold">Tablero Visual</p>
+          <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-cream">Arya Store</h2>
         </div>
-        <button id="closeDrawerBtn" type="button" aria-label="Cerrar menú lateral"
-                class="p-2.5 rounded-full bg-white text-plum border border-blushDeep hover:bg-mauve hover:text-white transition">
+        <button id="closeDrawerBtn" type="button" aria-label="Cerrar menú"
+                class="p-2.5 rounded-full bg-cream/10 text-cream border border-cream/20 hover:bg-cream hover:text-wineDeep transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
       <div>
-        <p class="text-xs font-semibold uppercase tracking-wider text-plum/75 mb-3">Categorías y Modalidades</p>
+        <p class="text-xs font-semibold uppercase tracking-wider text-cream/60 mb-3">Categorías y Modalidades</p>
         <div class="flex flex-wrap gap-2">
-          <button type="button" data-drawer-filter="Todo" class="drawer-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-mauve text-white transition">Todo</button>
-          <button type="button" data-drawer-filter="Ganga" class="drawer-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white text-plum border border-blushDeep hover:border-mauve transition">Ganga (≤ 10 Bs)</button>
-          <button type="button" data-drawer-filter="Joyitas" class="drawer-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white text-plum border border-blushDeep hover:border-mauve transition">Joyitas (≥ 60 Bs)</button>
-          <button type="button" data-drawer-filter="Pantalones" class="drawer-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white text-plum border border-blushDeep hover:border-mauve transition">Pantalones</button>
-          <button type="button" data-drawer-filter="Faldas" class="drawer-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white text-plum border border-blushDeep hover:border-mauve transition">Faldas</button>
-          <button type="button" data-drawer-filter="Poleras" class="drawer-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white text-plum border border-blushDeep hover:border-mauve transition">Poleras</button>
-          <button type="button" data-drawer-filter="Vestidos" class="drawer-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white text-plum border border-blushDeep hover:border-mauve transition">Vestidos</button>
-          <button type="button" data-drawer-filter="Chaquetas" class="drawer-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white text-plum border border-blushDeep hover:border-mauve transition">Chaquetas</button>
-          <button type="button" data-drawer-filter="Accesorios varios" class="drawer-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white text-plum border border-blushDeep hover:border-mauve transition">Accesorios varios</button>
-          <button type="button" data-drawer-filter="A pedido" class="drawer-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white text-plum border border-blushDeep hover:border-mauve transition">A pedido</button>
-          <button type="button" data-drawer-filter="Paquetería" class="drawer-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white text-plum border border-blushDeep hover:border-mauve transition">Paquetería</button>
+          <button type="button" data-drawer-filter="Todo" class="drawer-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-cream text-wineDeep transition">Todo</button>
+          <button type="button" data-drawer-filter="Ganga" class="drawer-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-cream/10 text-cream border border-cream/20 hover:border-cream transition">Ganga (≤ 10 Bs)</button>
+          <button type="button" data-drawer-filter="Joyitas" class="drawer-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-cream/10 text-cream border border-cream/20 hover:border-cream transition">Joyitas (≥ 60 Bs)</button>
+          <button type="button" data-drawer-filter="Pantalones" class="drawer-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-cream/10 text-cream border border-cream/20 hover:border-cream transition">Pantalones</button>
+          <button type="button" data-drawer-filter="Faldas" class="drawer-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-cream/10 text-cream border border-cream/20 hover:border-cream transition">Faldas</button>
+          <button type="button" data-drawer-filter="Poleras" class="drawer-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-cream/10 text-cream border border-cream/20 hover:border-cream transition">Poleras</button>
+          <button type="button" data-drawer-filter="Vestidos" class="drawer-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-cream/10 text-cream border border-cream/20 hover:border-cream transition">Vestidos</button>
+          <button type="button" data-drawer-filter="Chaquetas" class="drawer-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-cream/10 text-cream border border-cream/20 hover:border-cream transition">Chaquetas</button>
+          <button type="button" data-drawer-filter="Accesorios varios" class="drawer-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-cream/10 text-cream border border-cream/20 hover:border-cream transition">Accesorios varios</button>
+          <button type="button" data-drawer-filter="A pedido" class="drawer-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-cream/10 text-cream border border-cream/20 hover:border-cream transition">A pedido</button>
+          <button type="button" data-drawer-filter="Paquetería" class="drawer-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-cream/10 text-cream border border-cream/20 hover:border-cream transition">Paquetería</button>
         </div>
       </div>
-      <div class="bg-white rounded-2xl p-4 border border-blushDeep shadow-xs">
-        <p class="text-xs text-plum/80 mb-2">¿Buscas algo puntual o quieres confirmar disponibilidad?</p>
+      <div class="bg-cream/5 rounded-2xl p-4 border border-cream/15">
+        <p class="text-xs text-cream/75 mb-2">¿Buscas algo puntual o quieres confirmar disponibilidad?</p>
         <a href="https://wa.me/59176705085?text=Hola%2C%20me%20interesa%20consultar%20sobre%20sus%20art%C3%ADculos."
            target="_blank" rel="noopener noreferrer"
-           class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-mauve text-white text-sm font-medium hover:bg-mauveDark transition">
+           class="w-full inline-flex items-center justify-center py-2.5 px-4 rounded-xl bg-cream text-wineDeep text-sm font-medium hover:bg-white transition">
           Escribir a WhatsApp (76705085)
         </a>
       </div>
     </div>
   </aside>
 
-  <!-- HERO con frase estética de la segunda imagen -->
-  <section id="inicio" class="relative pt-8 sm:pt-12 pb-4 bg-gradient-to-b from-blushDeep/75 via-blush to-blush">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-        <div class="lg:col-span-6 space-y-5 text-center lg:text-left reveal-on-scroll">
-          <span class="inline-block px-4 py-1.5 rounded-full bg-white text-mauve text-xs font-semibold tracking-widest uppercase border border-blushDeep">
-            Tablero Arya Store · Diciembre Cute
-          </span>
-          <h1 class="font-editorial text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.06] text-plum">
-            No te olvides.. <span class="italic text-mauve font-semibold">el dinero va y vuelve</span>, la ropa que te gusta se agota.
-          </h1>
-          <p class="text-sm sm:text-base text-plum/80 max-w-xl mx-auto lg:mx-0 leading-relaxed">
-            Guarda tus favoritos, descubre el <strong>Santa Gloss</strong> de diciembre a 50 Bs y explora categorías sincronizadas con tu Google Sheets.
-          </p>
-          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
-            <a href="#catalogo" class="px-6 py-3 rounded-full bg-mauve text-white text-sm font-medium hover:bg-mauveDark transition shadow-md">
-              Ver Catálogo
-            </a>
-            <a href="#catalogos-web" class="px-6 py-3 rounded-full bg-white text-plum border border-blushDeep hover:border-mauve text-sm font-medium transition">
-              Cotizar Catálogo Web
-            </a>
-          </div>
+  <!-- HERO estilo Maison Rouge -->
+  <section id="inicio" class="relative bg-wineDeep">
+    <div class="grid grid-cols-1 lg:grid-cols-12 min-h-[78vh]">
+      <!-- Texto izquierda -->
+      <div class="lg:col-span-5 flex flex-col justify-center px-6 sm:px-10 lg:px-14 py-14 lg:py-20 bg-wine relative reveal-on-scroll">
+        <span class="text-[11px] uppercase tracking-[0.32em] text-cream/60 mb-4">Tablero Arya Store · Edición Diciembre</span>
+        <h1 class="font-editorial text-5xl sm:text-6xl lg:text-7xl font-semibold leading-[0.98] text-cream">
+          Arya Store
+        </h1>
+        <p class="text-sm sm:text-base text-cream/75 max-w-md mt-5 leading-relaxed">
+          Moda curada, ganga desde 10 Bs y joyitas desde 60 Bs. Catálogo sincronizado con Google Sheets y pedidos directos a WhatsApp con foto.
+        </p>
+        <div class="flex flex-wrap gap-3 mt-8">
+          <a href="#catalogo" class="px-7 py-3 rounded-full bg-cream text-wineDeep text-sm font-semibold hover:bg-white transition">Explorar catálogo</a>
+          <a href="#catalogos-web" class="px-7 py-3 rounded-full border border-cream/40 text-cream text-sm font-medium hover:bg-cream/10 transition">Cotizar catálogo web</a>
         </div>
-
-        <!-- Tarjeta frase con estética de la segunda imagen -->
-        <div class="lg:col-span-6 min-w-0 reveal-on-scroll">
-          <div class="quote-card p-4 sm:p-6 max-w-md mx-auto">
-            <div class="quote-card-inner p-6 sm:p-8 text-center">
-              <p class="font-editorial text-2xl sm:text-3xl font-semibold text-plum leading-snug">
-                No te olvides..<br>
-                el dinero va y vuelve,<br>
-                la ropa que te gusta se agota.
-              </p>
-              <div class="flex items-center justify-center gap-2 mt-5">
-                <span class="h-px w-10 bg-plum/40"></span>
-                <span class="text-plum text-lg">✦</span>
-                <span class="h-px w-10 bg-plum/40"></span>
-              </div>
-              <p class="text-[11px] tracking-[0.35em] uppercase text-plum/70 mt-2 font-semibold">UNIVERSE</p>
-            </div>
-            <div class="px-2 pt-3 pb-1 flex items-center justify-between gap-2 text-xs text-plum font-medium">
-              <span class="truncate">Arya Store · Moda Cute</span>
-              <span class="text-mauveDark font-semibold shrink-0">50 Bs · Santa Gloss</span>
-            </div>
-          </div>
+        <!-- Frase de la segunda imagen, integrada con estética editorial -->
+        <p class="font-editorial text-xl sm:text-2xl italic text-cream/85 mt-10 max-w-md border-l border-cream/30 pl-4">
+          “No te olvides.. el dinero va y vuelve, la ropa que te gusta se agota.”
+        </p>
+      </div>
+      <!-- Imagen derecha grande -->
+      <div class="lg:col-span-7 relative min-h-[380px] overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1400&q=80"
+             onerror="this.src='https://placehold.co/1200x1000/4A0D16/F3E9DC?text=Arya+Store'"
+             alt="Estilo editorial Arya Store"
+             class="absolute inset-0 w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-wineDeep/80 via-wineDeep/10 to-transparent"></div>
+        <div class="absolute bottom-6 left-6 right-6 flex items-end justify-between gap-4">
+          <span class="text-[11px] uppercase tracking-[0.28em] text-cream/80">Colección Diciembre</span>
+          <span class="font-editorial text-2xl text-cream">Santa Gloss · 50 Bs</span>
         </div>
       </div>
-
-      <svg class="wave-divider mt-10 text-mauve" viewBox="0 0 1440 100" preserveAspectRatio="none">
-        <path fill="currentColor" d="M0,40 C180,95 360,0 540,45 C720,90 900,10 1080,50 C1260,90 1350,25 1440,40 L1440,100 L0,100 Z"></path>
-      </svg>
     </div>
+    <div class="hairline"></div>
   </section>
 
-  <div class="bg-blush">
-    <svg class="wave-divider text-mauve" viewBox="0 0 1440 100" preserveAspectRatio="none">
-      <path fill="currentColor" d="M0,0 L1440,0 L1440,55 C1240,15 1040,95 840,50 C640,5 440,95 240,45 C120,15 50,35 0,55 Z"></path>
-    </svg>
-  </div>
+  <!-- FILOSOFÍA / BLOQUE EDITORIAL (como la sección Philosophy de la foto) -->
+  <section class="bg-wine py-14 sm:py-20">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start reveal-on-scroll">
+      <div class="lg:col-span-5">
+        <p class="text-[11px] uppercase tracking-[0.3em] text-cream/55 mb-3">Filosofía</p>
+        <h2 class="font-editorial text-4xl sm:text-5xl font-semibold text-cream leading-tight">Moda como<br />Arquitectura</h2>
+        <a href="#catalogo" class="inline-block mt-6 px-6 py-2.5 rounded-full border border-cream/35 text-cream text-xs uppercase tracking-[0.18em] hover:bg-cream/10 transition">Ver colección →</a>
+      </div>
+      <div class="lg:col-span-7 lg:pt-8">
+        <p class="font-editorial text-2xl sm:text-3xl italic text-cream/90 leading-snug max-w-xl">
+          “Cada pieza está pensada para acompañarte más allá del momento en que la eliges.”
+        </p>
+        <p class="text-sm text-cream/65 mt-4 max-w-xl leading-relaxed">
+          Inspirada en la moda editorial y la estética cuidada, Arya Store reúne prendas, accesorios y joyitas seleccionadas una a una. Catálogo vivo, conectado a Google Sheets y con atención directa por WhatsApp.
+        </p>
+      </div>
+    </div>
+    <div class="hairline mt-14"></div>
+  </section>
 
-  <!-- Catálogo interactivo -->
-  <section id="catalogo" class="py-8 sm:py-12">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col gap-4 mb-5 reveal-on-scroll">
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-          <div class="min-w-0">
-            <p class="text-xs uppercase tracking-[0.22em] text-mauve font-semibold">Catálogo Interactivo</p>
-            <h2 class="font-editorial text-3xl sm:text-4xl lg:text-5xl font-bold text-plum leading-tight">Artículos Disponibles y Encargos</h2>
-            <p id="sheetSyncStatus" class="text-xs text-plum/75 mt-1">Sincronización Google Sheets: usando respaldo inicial (Santa Gloss).</p>
-          </div>
-          <div class="flex flex-wrap items-center gap-2 shrink-0">
-            <span id="resultsCount" class="text-xs sm:text-sm text-plum/75 bg-white px-3.5 py-2 rounded-full border border-blushDeep whitespace-nowrap">Mostrando productos</span>
-            <button id="reloadSheetBtn" type="button" class="px-3.5 py-2 rounded-full bg-white text-plum border border-blushDeep hover:border-mauve text-xs sm:text-sm font-medium transition whitespace-nowrap">Sync Sheets</button>
-            <label class="inline-flex items-center gap-2 bg-white px-3.5 py-2 rounded-full border border-blushDeep text-xs sm:text-sm font-medium text-plum cursor-pointer select-none whitespace-nowrap">
-              <input id="showSoldOutToggle" type="checkbox" checked class="accent-mauve rounded" />
-              <span>Mostrar Sold out</span>
-            </label>
-          </div>
+  <!-- CATÁLOGO (Google Sheets) -->
+  <section id="catalogo" class="bg-wineDeep py-14 sm:py-20">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 reveal-on-scroll">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.3em] text-cream/55">Colecciones</p>
+          <h2 class="font-editorial text-4xl sm:text-5xl font-semibold text-cream mt-2">Piezas que se quedan contigo</h2>
+          <p id="sheetSyncStatus" class="text-xs text-cream/60 mt-2">Sincronización Google Sheets: usando respaldo inicial (Santa Gloss).</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="resultsCount" class="text-xs text-cream/70 bg-cream/5 px-3.5 py-2 rounded-full border border-cream/15">Mostrando productos</span>
+          <button id="reloadSheetBtn" type="button" class="px-3.5 py-2 rounded-full bg-cream/5 text-cream border border-cream/15 hover:border-cream/50 text-xs font-medium transition">Sync Sheets</button>
+          <label class="inline-flex items-center gap-2 bg-cream/5 px-3.5 py-2 rounded-full border border-cream/15 text-xs font-medium text-cream cursor-pointer select-none">
+            <input id="showSoldOutToggle" type="checkbox" checked class="accent-cream rounded" />
+            <span>Mostrar Sold out</span>
+          </label>
         </div>
       </div>
 
-      <div class="mb-6 bg-white/90 border border-blushDeep rounded-2xl px-4 py-3 text-xs text-plum/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2 reveal-on-scroll">
-        <span><strong>WhatsApp con foto:</strong> Al consultar un producto se envía el mensaje con el <strong>enlace de la foto</strong> (y en dispositivos compatibles se intenta compartir la imagen directamente).</span>
-        <span class="text-mauve font-semibold shrink-0">Ganga ≤ 10 Bs · Joyitas ≥ 60 Bs</span>
-      </div>
-
-      <div id="filterBar" class="flex flex-wrap items-center gap-2 mb-8 reveal-on-scroll">
-        <button type="button" data-filter="Todo" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-mauve text-white shadow-xs transition">Todo</button>
-        <button type="button" data-filter="Ganga" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-plum border border-blushDeep hover:border-mauve transition">Ganga (≤ 10 Bs)</button>
-        <button type="button" data-filter="Joyitas" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-plum border border-blushDeep hover:border-mauve transition">Joyitas (≥ 60 Bs)</button>
-        <button type="button" data-filter="Pantalones" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-plum border border-blushDeep hover:border-mauve transition">Pantalones</button>
-        <button type="button" data-filter="Faldas" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-plum border border-blushDeep hover:border-mauve transition">Faldas</button>
-        <button type="button" data-filter="Poleras" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-plum border border-blushDeep hover:border-mauve transition">Poleras</button>
-        <button type="button" data-filter="Vestidos" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-plum border border-blushDeep hover:border-mauve transition">Vestidos</button>
-        <button type="button" data-filter="Chaquetas" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-plum border border-blushDeep hover:border-mauve transition">Chaquetas</button>
-        <button type="button" data-filter="Accesorios varios" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-plum border border-blushDeep hover:border-mauve transition">Accesorios varios</button>
-        <button type="button" data-filter="A pedido" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-plum border border-blushDeep hover:border-mauve transition">A pedido</button>
-        <button type="button" data-filter="Paquetería" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-plum border border-blushDeep hover:border-mauve transition">Paquetería</button>
+      <div id="filterBar" class="flex flex-wrap items-center gap-2 mb-10 reveal-on-scroll">
+        <button type="button" data-filter="Todo" class="filter-pill px-4 py-2 rounded-full text-xs font-medium bg-cream text-wineDeep transition">Todo</button>
+        <button type="button" data-filter="Ganga" class="filter-pill px-4 py-2 rounded-full text-xs font-medium bg-cream/10 text-cream border border-cream/20 hover:border-cream transition">Ganga (≤ 10 Bs)</button>
+        <button type="button" data-filter="Joyitas" class="filter-pill px-4 py-2 rounded-full text-xs font-medium bg-cream/10 text-cream border border-cream/20 hover:border-cream transition">Joyitas (≥ 60 Bs)</button>
+        <button type="button" data-filter="Pantalones" class="filter-pill px-4 py-2 rounded-full text-xs font-medium bg-cream/10 text-cream border border-cream/20 hover:border-cream transition">Pantalones</button>
+        <button type="button" data-filter="Faldas" class="filter-pill px-4 py-2 rounded-full text-xs font-medium bg-cream/10 text-cream border border-cream/20 hover:border-cream transition">Faldas</button>
+        <button type="button" data-filter="Poleras" class="filter-pill px-4 py-2 rounded-full text-xs font-medium bg-cream/10 text-cream border border-cream/20 hover:border-cream transition">Poleras</button>
+        <button type="button" data-filter="Vestidos" class="filter-pill px-4 py-2 rounded-full text-xs font-medium bg-cream/10 text-cream border border-cream/20 hover:border-cream transition">Vestidos</button>
+        <button type="button" data-filter="Chaquetas" class="filter-pill px-4 py-2 rounded-full text-xs font-medium bg-cream/10 text-cream border border-cream/20 hover:border-cream transition">Chaquetas</button>
+        <button type="button" data-filter="Accesorios varios" class="filter-pill px-4 py-2 rounded-full text-xs font-medium bg-cream/10 text-cream border border-cream/20 hover:border-cream transition">Accesorios varios</button>
+        <button type="button" data-filter="A pedido" class="filter-pill px-4 py-2 rounded-full text-xs font-medium bg-cream/10 text-cream border border-cream/20 hover:border-cream transition">A pedido</button>
+        <button type="button" data-filter="Paquetería" class="filter-pill px-4 py-2 rounded-full text-xs font-medium bg-cream/10 text-cream border border-cream/20 hover:border-cream transition">Paquetería</button>
       </div>
 
       <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch"></div>
 
-      <div id="emptyState" class="hidden text-center bg-white rounded-3xl p-10 border border-blushDeep mt-6">
-        <p class="font-editorial text-2xl sm:text-3xl font-bold text-plum mb-2">No hay artículos con este filtro</p>
-        <p class="text-sm text-plum/75 mb-5">Prueba cambiar de categoría o activar la opción de ver artículos agotados.</p>
-        <button id="resetFiltersBtn" type="button" class="px-5 py-2.5 rounded-full bg-mauve text-white text-sm font-medium hover:bg-mauveDark transition">Ver todos los artículos</button>
+      <div id="emptyState" class="hidden text-center bg-cream/5 rounded-3xl p-10 border border-cream/15 mt-6">
+        <p class="font-editorial text-2xl sm:text-3xl font-bold text-cream mb-2">No hay artículos con este filtro</p>
+        <p class="text-sm text-cream/70 mb-5">Prueba cambiar de categoría o activar la opción de ver artículos agotados.</p>
+        <button id="resetFiltersBtn" type="button" class="px-5 py-2.5 rounded-full bg-cream text-wineDeep text-sm font-medium hover:bg-white transition">Ver todos los artículos</button>
       </div>
     </div>
   </section>
 
-  <!-- Catálogos Web con imágenes de ejemplo: Restaurantes, Joyería, Juguetes y Perfume -->
-  <section id="catalogos-web" class="py-10 sm:py-14">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="bg-gradient-to-br from-plum via-mauveDark to-mauve text-white rounded-[2rem] p-7 sm:p-12 shadow-xl reveal-on-scroll space-y-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div class="lg:col-span-8 space-y-3 min-w-0">
-            <span class="inline-block px-3.5 py-1 rounded-full bg-white/15 border border-white/25 text-xs uppercase tracking-[0.2em] text-blushDeep">Servicio Digital</span>
-            <h2 class="font-editorial text-3xl sm:text-5xl font-bold leading-tight">¿Estás pensando en emprender? Nosotros realizamos tus catálogos</h2>
-            <p class="text-sm sm:text-base text-blush/90 max-w-2xl leading-relaxed">Catálogos web conectados a Google Sheets para joyería, juguetes, productos de belleza, restaurantes y más, con botón directo a WhatsApp y foto.</p>
-          </div>
-          <div class="lg:col-span-4 flex flex-col gap-3 lg:items-end shrink-0">
-            <a href="https://wa.me/59176705085?text=Hola%2C%20estoy%20pensando%20en%20emprender%20y%20quiero%20cotizar%20un%20cat%C3%A1logo%20web."
-               target="_blank" rel="noopener noreferrer"
-               class="w-full text-center px-6 py-3.5 rounded-full bg-white text-plum font-semibold text-sm hover:bg-blush transition shadow-md">
-              Cotizar por WhatsApp
-            </a>
-            <span class="text-xs text-blush/80 text-center lg:text-right">Respuesta directa al +591 76705085</span>
-          </div>
-        </div>
-
-        <div class="space-y-4">
-          <p class="text-xs uppercase tracking-[0.2em] text-blushDeep font-semibold">Ejemplos de catálogos que realizamos</p>
-          <div id="catalogCarouselTrack" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Modalidades -->
-  <section id="modalidades" class="py-10 sm:py-14">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="bg-white rounded-[2rem] p-6 sm:p-10 border border-blushDeep shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-center reveal-on-scroll">
-        <div class="lg:col-span-5">
-          <div class="arch-frame bg-blush p-2 border border-blushDeep max-w-xs mx-auto">
-            <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=700&q=80"
-                 onerror="this.src='https://placehold.co/500x620/F5DCE2/472536?text=Paqueteria+y+Pedidos'"
-                 alt="Entrega por paquetería y artículos a pedido"
-                 class="w-full h-72 object-cover arch-frame" />
-          </div>
-        </div>
-        <div class="lg:col-span-7 space-y-4">
-          <span class="text-xs uppercase tracking-[0.22em] text-mauve font-semibold">Cómo Trabajamos</span>
-          <h2 class="font-editorial text-3xl sm:text-5xl font-bold text-plum">Paquetería y artículos a pedido, directo al WhatsApp</h2>
-          <p class="text-sm sm:text-base text-plum/80 leading-relaxed">
-            Cada artículo indica si se envía por <strong>Paquetería</strong> o si es <strong>A pedido</strong>. Al tocar el botón de WhatsApp se abre automáticamente el chat con el número <strong>76705085</strong> incluyendo nombre, precio en Bs., modalidad y enlace de la foto.
+  <!-- CATÁLOGOS WEB (mockups de sitios web creados, no fotos de computadoras) -->
+  <section id="catalogos-web" class="bg-wine py-14 sm:py-20">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal-on-scroll">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.3em] text-cream/55">Servicio Digital</p>
+          <h2 class="font-editorial text-4xl sm:text-5xl font-semibold text-cream mt-2">Sitios web que creamos para tu emprendimiento</h2>
+          <p class="text-sm text-cream/70 max-w-2xl mt-3 leading-relaxed">
+            Catálogos web conectados a Google Sheets, con botón directo a WhatsApp, filtros y diseño editorial. Ejemplos reales de sitios que realizamos.
           </p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-            <div class="bg-blush rounded-2xl p-4 border border-blushDeep">
-              <p class="font-semibold text-sm text-plum">Modalidad Paquetería</p>
-              <p class="text-xs text-plum/75 mt-1">Coordinación de envío segura según destino y disponibilidad.</p>
-            </div>
-            <div class="bg-blush rounded-2xl p-4 border border-blushDeep">
-              <p class="font-semibold text-sm text-plum">Modalidad A pedido</p>
-              <p class="text-xs text-plum/75 mt-1">Prendas o accesorios especiales gestionados bajo encargo.</p>
-            </div>
+        </div>
+        <a href="https://wa.me/59176705085?text=Hola%2C%20me%20interesa%20cotizar%20un%20cat%C3%A1logo%20web%20similar%20al%20de%20Arya%20Store."
+           target="_blank" rel="noopener noreferrer"
+           class="px-7 py-3 rounded-full bg-cream text-wineDeep text-sm font-semibold hover:bg-white transition shrink-0">
+          Cotizar por WhatsApp
+        </a>
+      </div>
+
+      <div id="catalogCarouselTrack" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+      <p class="text-[11px] uppercase tracking-[0.22em] text-cream/45 mt-6">Mockups de sitios web reales · Restaurantes · Joyería · Juguetes · Perfume</p>
+    </div>
+    <div class="hairline mt-14"></div>
+  </section>
+
+  <!-- MODALIDADES -->
+  <section id="modalidades" class="bg-wineDeep py-14 sm:py-20">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center reveal-on-scroll">
+      <div class="lg:col-span-5">
+        <div class="arch-frame border border-cream/15 p-2 max-w-xs mx-auto">
+          <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=700&q=80"
+               onerror="this.src='https://placehold.co/500x620/4A0D16/F3E9DC?text=Paqueteria+y+Pedidos'"
+               alt="Entrega por paquetería y artículos a pedido"
+               class="w-full h-72 object-cover arch-frame" />
+        </div>
+      </div>
+      <div class="lg:col-span-7 space-y-4">
+        <span class="text-[11px] uppercase tracking-[0.3em] text-cream/55">Cómo Trabajamos</span>
+        <h2 class="font-editorial text-4xl sm:text-5xl font-semibold text-cream leading-tight">Paquetería y artículos a pedido, directo al WhatsApp</h2>
+        <p class="text-sm sm:text-base text-cream/70 leading-relaxed">
+          Cada artículo indica si se envía por <strong>Paquetería</strong> o si es <strong>A pedido</strong>. Al tocar el botón de WhatsApp se abre el chat con el número <strong>76705085</strong> incluyendo nombre, precio en Bs., modalidad y enlace de la foto.
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+          <div class="bg-cream/5 rounded-2xl p-4 border border-cream/15">
+            <p class="font-semibold text-sm text-cream">Modalidad Paquetería</p>
+            <p class="text-xs text-cream/65 mt-1">Coordinación de envío segura según destino y disponibilidad.</p>
+          </div>
+          <div class="bg-cream/5 rounded-2xl p-4 border border-cream/15">
+            <p class="font-semibold text-sm text-cream">Modalidad A pedido</p>
+            <p class="text-xs text-cream/65 mt-1">Prendas o accesorios especiales gestionados bajo encargo.</p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <footer class="bg-plum text-blush py-8 px-4 sm:px-6 lg:px-8 mt-6">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+  <footer class="bg-wine border-t border-cream/10 py-8 px-6 sm:px-10 lg:px-14">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-cream/70">
       <div>
-        <span class="font-editorial text-2xl font-bold text-white">Arya Store</span>
-        <span class="text-blush/75 ml-2">· Moda, Ganga, Joyitas y Accesorios</span>
+        <span class="font-editorial text-2xl font-bold text-cream">Arya Store</span>
+        <span class="text-cream/50 ml-2">· Moda, Ganga, Joyitas y Accesorios</span>
       </div>
-      <div class="flex flex-wrap items-center gap-4">
+      <div class="flex flex-wrap items-center gap-5">
         <a href="#catalogo" class="hover:text-white transition">Catálogo</a>
         <a href="#catalogos-web" class="hover:text-white transition">Catálogos Web</a>
         <a href="https://wa.me/59176705085" target="_blank" rel="noopener noreferrer" class="underline hover:text-white transition">+591 76705085</a>
@@ -417,20 +450,21 @@
     </div>
   </footer>
 
-  <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-plum/60 backdrop-blur-xs p-4">
-    <div class="bg-blush border border-blushDeep rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between border-b border-blushDeep pb-3">
+  <!-- ADMIN MODAL -->
+  <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4">
+    <div class="bg-wine border border-cream/20 rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-cream/15 pb-3">
         <div>
-          <p class="text-[11px] uppercase tracking-widest text-mauve font-semibold">Acceso Discreto</p>
-          <h3 class="font-editorial text-2xl font-bold text-plum">Agregar artículo rápido (local)</h3>
+          <p class="text-[11px] uppercase tracking-widest text-cream/55 font-semibold">Acceso Discreto</p>
+          <h3 class="font-editorial text-2xl font-bold text-cream">Agregar artículo rápido (local)</h3>
         </div>
-        <button id="closeAdminModal" type="button" class="p-2 rounded-full bg-white text-plum border border-blushDeep">✕</button>
+        <button id="closeAdminModal" type="button" class="p-2 rounded-full bg-cream/10 text-cream border border-cream/20">✕</button>
       </div>
       <form id="adminAddForm" class="space-y-3 text-xs sm:text-sm">
-        <input id="admName" type="text" required placeholder="Nombre del artículo" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-blushDeep text-plum" />
+        <input id="admName" type="text" required placeholder="Nombre del artículo" class="w-full px-3.5 py-2.5 rounded-xl bg-cream/5 border border-cream/20 text-cream placeholder-cream/40" />
         <div class="grid grid-cols-2 gap-3">
-          <input id="admPrice" type="number" min="1" step="1" required placeholder="Precio en Bs." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-blushDeep text-plum" />
-          <select id="admCategory" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-blushDeep text-plum">
+          <input id="admPrice" type="number" min="1" step="1" required placeholder="Precio en Bs." class="w-full px-3.5 py-2.5 rounded-xl bg-cream/5 border border-cream/20 text-cream placeholder-cream/40" />
+          <select id="admCategory" class="w-full px-3.5 py-2.5 rounded-xl bg-cream/5 border border-cream/20 text-cream">
             <option value="Pantalones">Pantalones</option>
             <option value="Faldas">Faldas</option>
             <option value="Poleras">Poleras</option>
@@ -440,17 +474,17 @@
           </select>
         </div>
         <div class="grid grid-cols-2 gap-3">
-          <select id="admMode" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-blushDeep text-plum">
+          <select id="admMode" class="w-full px-3.5 py-2.5 rounded-xl bg-cream/5 border border-cream/20 text-cream">
             <option value="Paquetería">Paquetería</option>
             <option value="A pedido">A pedido</option>
           </select>
-          <select id="admSoldOut" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-blushDeep text-plum">
+          <select id="admSoldOut" class="w-full px-3.5 py-2.5 rounded-xl bg-cream/5 border border-cream/20 text-cream">
             <option value="false">Disponible</option>
             <option value="true">Sold out</option>
           </select>
         </div>
-        <input id="admImage" type="url" required placeholder="URL de la foto (https://...)" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-blushDeep text-plum" />
-        <button type="submit" class="w-full py-2.5 rounded-xl bg-mauve text-white font-medium hover:bg-mauveDark transition">Guardar en catálogo</button>
+        <input id="admImage" type="url" required placeholder="URL de la foto (https://...)" class="w-full px-3.5 py-2.5 rounded-xl bg-cream/5 border border-cream/20 text-cream placeholder-cream/40" />
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-cream text-wineDeep font-medium hover:bg-white transition">Guardar en catálogo</button>
       </form>
     </div>
   </div>
@@ -458,6 +492,7 @@
   <script>
     const WHATSAPP_NUMBER = "59176705085";
     const SHEET_CSV_URL = "";
+
     const FALLBACK_ITEMS = [
       {
         id: "santa-gloss-dic",
@@ -466,10 +501,10 @@
         precio: 50,
         modalidad: "A pedido · Paquetería",
         estado: "Disponible",
-        foto_url: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=800&q=80",
-        descripcion: "Edición especial de diciembre · Brillo suave y acabado hidratante."
+        foto_url: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=800&q=80"
       }
     ];
+
     const defaultProducts = FALLBACK_ITEMS.map((item) => ({
       id: item.id,
       name: item.nombre,
@@ -480,26 +515,31 @@
       image: item.foto_url || ""
     }));
 
+    // Mockups de sitios web creados (NO fotos de computadoras)
     const CATALOG_EXAMPLES = [
       {
-        title: "Restaurantes",
-        subtitle: "Sitio web catálogo · Menú y pedidos",
-        photo: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=700&q=80"
+        title: "Restaurante",
+        subtitle: "Menú digital y pedidos",
+        photo: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80",
+        url: "restaurante.tu-catalogo.com"
       },
       {
         title: "Joyería",
-        subtitle: "Sitio web catálogo · Collares y piezas",
-        photo: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=700&q=80"
+        subtitle: "Colección de piezas finas",
+        photo: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=800&q=80",
+        url: "joyeria.tu-catalogo.com"
       },
       {
         title: "Juguetes",
-        subtitle: "Sitio web catálogo · Tienda por edad",
-        photo: "https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=700&q=80"
+        subtitle: "Tienda por edad y categoría",
+        photo: "https://images.unsplash.com/photo-1558060370-d644479cb6f7?auto=format&fit=crop&w=800&q=80",
+        url: "juguetes.tu-catalogo.com"
       },
       {
         title: "Perfume",
-        subtitle: "Sitio web catálogo · Fragancias y cuidado",
-        photo: "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=700&q=80"
+        subtitle: "Fragancias y cuidado personal",
+        photo: "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=800&q=80",
+        url: "perfume.tu-catalogo.com"
       }
     ];
 
@@ -527,24 +567,31 @@
       const track = document.getElementById("catalogCarouselTrack");
       if (!track) return;
       track.innerHTML = CATALOG_EXAMPLES.map((item) => {
-        const fallback = `https://placehold.co/600x450/F5DCE2/472536?text=${encodeURIComponent(item.title)}`;
         const waMsg = encodeURIComponent(`Hola, me interesa cotizar un catálogo web para ${item.title}.`);
         return `
-          <div class="bg-white text-plum rounded-2xl overflow-hidden shadow-md flex flex-col min-w-0">
-            <div class="aspect-[4/3] w-full bg-blush overflow-hidden shrink-0">
-              <img src="${item.photo}" onerror="this.src='${fallback}'" alt="Catálogo de ${item.title}" class="w-full h-full object-cover" />
+          <a href="https://wa.me/${WHATSAPP_NUMBER}?text=${waMsg}" target="_blank" rel="noopener noreferrer"
+             class="web-mockup block group">
+            <div class="browser-bar">
+              <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+              <span class="url-pill"></span>
             </div>
-            <div class="p-4 flex-1 flex flex-col justify-between gap-3 min-w-0">
+            <div class="mockup-hero">
+              <img src="${item.photo}" onerror="this.src='https://placehold.co/700x420/4A0D16/F3E9DC?text=${encodeURIComponent(item.title)}'" alt="Sitio web de ${item.title}" />
+              <span class="mockup-title">${item.title}</span>
+            </div>
+            <div class="mockup-body">
+              <span class="mockup-thumb"></span>
+              <span class="mockup-thumb"></span>
+              <span class="mockup-thumb"></span>
+            </div>
+            <div class="px-4 pb-4 flex items-center justify-between gap-2">
               <div class="min-w-0">
-                <h3 class="font-editorial text-2xl font-bold text-plum truncate">${item.title}</h3>
-                <p class="text-xs text-plum/75 mt-0.5">${item.subtitle}</p>
+                <p class="font-editorial text-xl text-cream leading-tight truncate">${item.title}</p>
+                <p class="text-[11px] text-cream/55 truncate">${item.subtitle}</p>
               </div>
-              <a href="https://wa.me/${WHATSAPP_NUMBER}?text=${waMsg}" target="_blank" rel="noopener noreferrer"
-                 class="text-center py-2 px-3 rounded-xl bg-blush text-plum border border-blushDeep hover:border-mauve text-xs font-semibold transition">
-                Cotizar ${item.title}
-              </a>
+              <span class="text-[10px] uppercase tracking-[0.18em] text-cream/70 border border-cream/25 rounded-full px-2.5 py-1 shrink-0 group-hover:bg-cream group-hover:text-wineDeep transition">Cotizar</span>
             </div>
-          </div>
+          </a>
         `;
       }).join("");
     }
@@ -610,8 +657,8 @@
 
     function getPriceTierTag(price) {
       const num = Number(price) || 0;
-      if (num <= 10) return { label: "Ganga (≤ 10 Bs)", cls: "bg-emerald-100 text-emerald-900" };
-      if (num >= 60) return { label: "Joyita (≥ 60 Bs)", cls: "bg-amber-100 text-amber-950" };
+      if (num <= 10) return { label: "Ganga (≤ 10 Bs)", cls: "bg-emerald-900/60 text-emerald-100" };
+      if (num >= 60) return { label: "Joyita (≥ 60 Bs)", cls: "bg-amber-900/60 text-amber-100" };
       return null;
     }
 
@@ -643,14 +690,14 @@
       document.querySelectorAll(".filter-pill").forEach((btn) => {
         const isActive = btn.dataset.filter === activeFilter;
         btn.className = isActive
-          ? "filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-mauve text-white shadow-xs transition"
-          : "filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-plum border border-blushDeep hover:border-mauve transition";
+          ? "filter-pill px-4 py-2 rounded-full text-xs font-medium bg-cream text-wineDeep transition"
+          : "filter-pill px-4 py-2 rounded-full text-xs font-medium bg-cream/10 text-cream border border-cream/20 hover:border-cream transition";
       });
       document.querySelectorAll(".drawer-filter-btn").forEach((btn) => {
         const isActive = btn.dataset.drawerFilter === activeFilter;
         btn.className = isActive
-          ? "drawer-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-mauve text-white transition"
-          : "drawer-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white text-plum border border-blushDeep hover:border-mauve transition";
+          ? "drawer-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-cream text-wineDeep transition"
+          : "drawer-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-cream/10 text-cream border border-cream/20 hover:border-cream transition";
       });
     }
 
@@ -670,31 +717,31 @@
       productsGrid.innerHTML = filtered.map((p) => {
         const tier = getPriceTierTag(p.price);
         const waUrl = buildWhatsAppUrl(p);
-        const fallbackImg = `https://placehold.co/600x750/F5DCE2/472536?text=${encodeURIComponent(p.category)}`;
+        const fallbackImg = `https://placehold.co/600x750/4A0D16/F3E9DC?text=${encodeURIComponent(p.category)}`;
         const imgSrc = p.image || fallbackImg;
         return `
-          <article class="product-card min-w-0 h-full bg-white rounded-3xl overflow-hidden border border-blushDeep shadow-sm flex flex-col">
-            <div class="relative aspect-[4/5] w-full bg-blush overflow-hidden shrink-0">
-              <img src="${imgSrc}" onerror="this.src='${fallbackImg}'" alt="${p.name}" class="w-full h-full object-cover ${p.soldOut ? "opacity-65 grayscale-[25%]" : ""}" />
+          <article class="product-card min-w-0 h-full bg-wine rounded-3xl overflow-hidden border border-cream/10 flex flex-col">
+            <div class="relative aspect-[4/5] w-full bg-wineDeep overflow-hidden shrink-0">
+              <img src="${imgSrc}" onerror="this.src='${fallbackImg}'" alt="${p.name}" class="w-full h-full object-cover ${p.soldOut ? "opacity-50 grayscale-[35%]" : ""}" />
               <div class="absolute top-3 left-3 right-3 flex items-start justify-between gap-2">
                 <div class="flex flex-wrap gap-1.5 min-w-0">
-                  <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/95 text-plum shadow-xs truncate">${p.category}</span>
-                  ${tier ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-semibold ${tier.cls} shadow-xs shrink-0">${tier.label}</span>` : ""}
+                  <span class="px-2.5 py-1 rounded-full text-[10px] uppercase tracking-wider font-semibold bg-wineDeep/80 text-cream backdrop-blur-sm truncate">${p.category}</span>
+                  ${tier ? `<span class="px-2.5 py-1 rounded-full text-[10px] font-semibold ${tier.cls} shrink-0">${tier.label}</span>` : ""}
                 </div>
-                ${p.soldOut ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-plum text-white shrink-0">Sold out</span>` : ""}
+                ${p.soldOut ? `<span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-cream text-wineDeep shrink-0">Sold out</span>` : ""}
               </div>
             </div>
             <div class="p-5 flex-1 flex flex-col justify-between gap-4 min-w-0">
               <div class="min-w-0">
                 <div class="flex items-baseline justify-between gap-3">
-                  <h3 class="font-editorial text-2xl font-bold text-plum leading-tight truncate">${p.name}</h3>
-                  <span class="font-semibold text-base text-mauve shrink-0 whitespace-nowrap">${p.price} Bs</span>
+                  <h3 class="font-editorial text-2xl font-semibold text-cream leading-tight truncate">${p.name}</h3>
+                  <span class="font-semibold text-base text-cream/90 shrink-0 whitespace-nowrap">${p.price} Bs</span>
                 </div>
-                <p class="text-xs text-plum/75 mt-1.5 truncate">Modalidad: <strong class="font-medium">${p.mode}</strong></p>
+                <p class="text-xs text-cream/55 mt-1.5 truncate">Modalidad: <strong class="font-medium text-cream/80">${p.mode}</strong></p>
               </div>
-              <div class="flex items-center gap-2 pt-2 border-t border-blushDeep/70">
-                <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2.5 px-4 rounded-xl bg-mauve text-white text-xs sm:text-sm font-medium hover:bg-mauveDark transition whitespace-nowrap">Consultar + foto</a>
-                <button type="button" data-share-id="${p.id}" class="share-product-btn py-2.5 px-3.5 rounded-xl bg-blush text-plum border border-blushDeep hover:border-mauve text-xs font-medium transition shrink-0 whitespace-nowrap" title="Compartir enlace de foto">Enlace</button>
+              <div class="flex items-center gap-2 pt-2 border-t border-cream/10">
+                <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2.5 px-4 rounded-xl bg-cream text-wineDeep text-xs sm:text-sm font-semibold hover:bg-white transition whitespace-nowrap">Consultar + foto</a>
+                <button type="button" data-share-id="${p.id}" class="share-product-btn py-2.5 px-3.5 rounded-xl bg-cream/5 text-cream border border-cream/20 hover:border-cream text-xs font-medium transition shrink-0 whitespace-nowrap" title="Compartir enlace de foto">Enlace</button>
               </div>
             </div>
           </article>
